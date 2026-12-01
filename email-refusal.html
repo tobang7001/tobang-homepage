@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이메일무단수집거부 | (주)토방건설</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#121331',
+              'navy-light': '#1e214d',
+              'navy-dark': '#0a0b1c',
+              teal: '#0d9488',
+              'teal-light': '#14b8a6',
+              'teal-dark': '#0f766e',
+              amber: '#f59e0b',
+              'amber-dark': '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex items-center justify-center p-4 sm:p-6">
+  <main class="w-full max-w-xl bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+    <!-- 상단 헤더 -->
+    <div class="bg-gradient-to-r from-brand-navy via-brand-navy-light to-brand-navy px-6 py-5 text-white flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <img src="assets/images/logo.jpg" alt="(주)토방건설" class="w-8 h-8 object-contain rounded bg-white p-0.5">
+        <div>
+          <p class="text-[11px] text-teal-300 font-semibold tracking-wide">(주)토방건설 안내</p>
+          <h1 class="text-lg font-extrabold tracking-tight">이메일무단수집거부</h1>
+        </div>
+      </div>
+      <i data-lucide="mail-warning" class="w-6 h-6 text-brand-amber"></i>
+    </div>
+
+    <!-- 본문 -->
+    <div class="p-6 sm:p-8 space-y-4">
+      <p class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+        토방건설 홈페이지는 고객님의 정보를 소중하게 생각합니다.
+      </p>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        본 홈페이지에 게시된 이메일 주소가 전자우편 수집 프로그램이나 그 밖의 기술적인 장치를 이용하여 무단으로 수집되는 것을 거부하며, 이를 위반시 정보통신망이용촉진 및 정보보호등에 관한 법률 등 관련 법령에 의해 형사처벌 될 수 있음을 유념하시기 바랍니다.
+      </p>
+    </div>
+
+    <!-- 하단 버튼 -->
+    <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+      <span><br></span>
+      <button type="button" id="btn-close-email-refusal" class="px-4 py-2 rounded-xl bg-brand-navy hover:bg-brand-navy-light text-white font-bold transition cursor-pointer">
+        창 닫기
+      </button>
+    </div>
+  </main>
+
+  <script src="assets/js/site-edits.js"></script>
+  <script src="assets/js/editor.js"></script>
+  <script>
+    if (window.lucide) window.lucide.createIcons();
+    const closeBtn = document.getElementById("btn-close-email-refusal");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        window.close();
+      });
+    }
+  </script>
+
+
+</body></html>

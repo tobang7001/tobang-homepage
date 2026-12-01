@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>개인정보처리방침 | (주)토방건설</title>
+  <meta name="description" content="(주)토방건설 개인정보처리방침 - 「개인정보 보호법」 제30조에 따른 개인정보 처리 및 보호 기준 안내">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#121331',
+              'navy-light': '#1e214d',
+              'navy-dark': '#0a0b1c',
+              teal: '#0d9488',
+              'teal-light': '#14b8a6',
+              'teal-dark': '#0f766e',
+              amber: '#f59e0b',
+              'amber-dark': '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS & Font -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-teal selection:text-white">
+
+  <!-- ================= TOP UTILITY BAR ================= -->
+  <div class="bg-brand-navy-dark text-slate-300 text-xs py-2 border-b border-white/10 hidden md:block">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+      <div class="flex items-center space-x-6">
+        <span class="flex items-center"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-brand-amber mr-1.5"></i>
+          무재해 안전보건경영 실천기업</span>
+        <button type="button" class="btn-open-cert-ratings flex items-center hover:text-white transition cursor-pointer text-left" title="통합 인증 및 등급 확인"></button>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="resources.html#contact" class="hover:text-white transition">고객문의</a>
+        <span class="text-white/20">|</span>
+        <button type="button" class="btn-open-request-profile hover:text-white transition flex items-center font-semibold text-brand-teal">
+          <i data-lucide="file-signature" class="w-3.5 h-3.5 mr-1"></i>지명원 신청
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= GLOBAL HEADER / GNB ================= -->
+  <header id="main-header" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 transition-all duration-300 py-4">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center space-x-3.5 group">
+        <img src="assets/images/logo.jpg" alt="토방건설 심볼" class="w-10 h-10 object-contain rounded-md shadow-sm border border-slate-200 group-hover:scale-105 transition-transform">
+        <div class="flex flex-col">
+          <span class="text-2xl font-black tracking-tight text-brand-navy flex items-center">
+            (주)토방건설
+            <span class="ml-2 w-1.5 h-1.5 rounded-full bg-brand-teal"></span>
+          </span>
+          <span class="text-[10px] tracking-widest text-slate-500 uppercase font-medium -mt-1">Tobang Construction Co., Ltd.</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav (5대 핵심 메뉴) -->
+      <nav class="hidden lg:flex items-center space-x-8">
+
+        <!-- 1. 회사소개 -->
+        <div class="relative group py-2">
+          <a href="about.html" class="flex items-center text-[15px] font-semibold text-slate-700 group-hover:text-brand-navy transition">
+            회사소개
+            <i data-lucide="chevron-down" class="w-4 h-4 ml-1 text-slate-400 group-hover:text-brand-navy transition group-hover:rotate-180"></i>
+          </a>
+          <div class="absolute top-full left-0 hidden group-hover:block w-48 bg-white border border-slate-100 rounded-xl shadow-xl py-3 z-50">
+            <a href="about.html#ceo" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">CEO 인사말</a>
+            <a href="about.html#vision" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">비전 및 핵심가치</a>
+            <a href="about.html#history" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">회사 연혁</a>
+            <a href="about.html#organization" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">조직도</a>
+            <a href="about.html#location" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">찾아오시는 길</a>
+          </div>
+        </div>
+
+        <!-- 2. 사업활동 -->
+        <div class="relative group py-2">
+          <a href="business.html" class="flex items-center text-[15px] font-semibold text-slate-700 group-hover:text-brand-navy transition">
+            사업활동
+            <i data-lucide="chevron-down" class="w-4 h-4 ml-1 text-slate-400 group-hover:text-brand-navy transition group-hover:rotate-180"></i>
+          </a>
+          <div class="absolute top-full left-0 hidden group-hover:block w-52 bg-white border border-slate-100 rounded-xl shadow-xl py-3 z-50">
+            <a href="business.html#active-projects" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition font-medium flex items-center justify-between">
+              <span>진행중인 현장</span>
+              <span class="w-2 h-2 rounded-full bg-brand-teal animate-pulse"></span>
+            </a>
+            <a href="business.html#performance" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition font-medium">공사수행실적</a>
+            <a href="business.html#capacity" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition font-medium">시공능력</a>
+            <a href="business.html#licenses" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition font-medium">보유면허</a>
+          </div>
+        </div>
+
+        <!-- 3. 경영활동 -->
+        <div class="relative group py-2">
+          <a href="management.html" class="flex items-center text-[15px] font-semibold text-slate-700 group-hover:text-brand-navy transition">
+            경영활동
+            <i data-lucide="chevron-down" class="w-4 h-4 ml-1 text-slate-400 group-hover:text-brand-navy transition group-hover:rotate-180"></i>
+          </a>
+          <div class="absolute top-full left-0 hidden group-hover:block w-52 bg-white border border-slate-100 rounded-xl shadow-xl py-3 z-50">
+            <a href="management.html#safety" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-amber-dark transition flex items-center">
+              <span class="w-2 h-2 rounded-full bg-brand-amber mr-2"></span>
+              안전보건경영
+            </a>
+            <a href="management.html#eco-quality" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-teal transition flex items-center">
+              <span class="w-2 h-2 rounded-full bg-brand-teal mr-2"></span>
+              환경 및 품질경영
+            </a>
+            <a href="management.html#ethics" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition flex items-center">
+              <span class="w-2 h-2 rounded-full bg-slate-400 mr-2"></span>
+              윤리 및 준법경영
+            </a>
+          </div>
+        </div>
+
+        <!-- 4. 인재채용 -->
+        <div class="relative group py-2">
+          <a href="recruit.html" class="flex items-center text-[15px] font-semibold text-slate-700 group-hover:text-brand-navy transition">
+            인재채용
+            <i data-lucide="chevron-down" class="w-4 h-4 ml-1 text-slate-400 group-hover:text-brand-navy transition group-hover:rotate-180"></i>
+          </a>
+          <div class="absolute top-full left-0 hidden group-hover:block w-48 bg-white border border-slate-100 rounded-xl shadow-xl py-3 z-50">
+            <a href="recruit.html#ideal" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">토방 인재상</a>
+            <a href="recruit.html#welfare" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">직무 및 복리후생</a>
+            <a href="recruit.html#notice" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">채용 공고 &amp; 프로세스</a>
+          </div>
+        </div>
+
+        <!-- 5. 자료실 -->
+        <div class="relative group py-2">
+          <a href="resources.html" class="flex items-center text-[15px] font-semibold text-slate-700 group-hover:text-brand-navy transition">
+            자료실
+            <i data-lucide="chevron-down" class="w-4 h-4 ml-1 text-slate-400 group-hover:text-brand-navy transition group-hover:rotate-180"></i>
+          </a>
+          <div class="absolute top-full right-0 hidden group-hover:block w-52 bg-white border border-slate-100 rounded-xl shadow-xl py-3 z-50">
+            <a href="resources.html#news" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">사내소식 및 보도자료</a>
+            <button type="button" class="btn-open-request-profile w-full text-left px-4 py-2 text-sm text-brand-navy font-semibold hover:bg-slate-50 transition flex items-center justify-between">
+              지명원 신청
+              <span class="text-[10px] bg-brand-teal/10 text-brand-teal px-1.5 py-0.5 rounded">신청서</span>
+            </button>
+            <a href="resources.html#contact" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">문의 및 FAQ</a>
+          </div>
+        </div>
+
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="lg:hidden p-2 text-slate-700 hover:text-brand-navy">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- ================= MOBILE MENU DRAWER ================= -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden">
+    <div class="fixed inset-y-0 right-0 w-full max-w-sm bg-white shadow-2xl flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="p-6 flex items-center justify-between border-b border-slate-100">
+          <div class="flex items-center space-x-2">
+            <img src="assets/images/logo.jpg" alt="로고" class="w-8 h-8 object-contain rounded">
+            <span class="font-bold text-lg text-brand-navy">토방건설</span>
+          </div>
+          <button id="close-menu-btn" class="p-2 text-slate-500 hover:text-slate-800">
+            <i data-lucide="x" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+        <div class="px-6 py-4 space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <button class="mobile-dropdown-btn w-full flex justify-between items-center py-2 text-base font-bold text-slate-800">
+              회사소개
+              <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-slate-400 transition-transform"></i>
+            </button>
+            <div class="hidden pl-4 py-2 space-y-2 text-sm text-slate-600">
+              <a href="about.html#ceo" class="block py-1">CEO 인사말</a>
+              <a href="about.html#vision" class="block py-1">비전 및 핵심가치</a>
+              <a href="about.html#history" class="block py-1">회사 연혁</a>
+              <a href="about.html#organization" class="block py-1">조직도</a>
+              <a href="about.html#location" class="block py-1">찾아오시는 길</a>
+            </div>
+          </div>
+
+          <div class="border-b border-slate-100 pb-3">
+            <button class="mobile-dropdown-btn w-full flex justify-between items-center py-2 text-base font-bold text-slate-800">
+              사업활동
+              <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-slate-400 transition-transform"></i>
+            </button>
+            <div class="hidden pl-4 py-2 space-y-2 text-sm text-slate-600">
+              <a href="business.html#active-projects" class="block py-1 flex items-center justify-between">
+                <span>진행중인 현장</span>
+                <span class="w-2 h-2 rounded-full bg-brand-teal animate-pulse"></span>
+              </a>
+              <a href="business.html#performance" class="block py-1">공사수행실적</a>
+              <a href="business.html#capacity" class="block py-1">시공능력</a>
+              <a href="business.html#licenses" class="block py-1">보유면허</a>
+            </div>
+          </div>
+
+          <div class="border-b border-slate-100 pb-3">
+            <button class="mobile-dropdown-btn w-full flex justify-between items-center py-2 text-base font-bold text-slate-800">
+              경영활동
+              <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-slate-400 transition-transform"></i>
+            </button>
+            <div class="hidden pl-4 py-2 space-y-2 text-sm text-slate-600">
+              <a href="management.html#safety" class="block py-1 text-brand-amber-dark font-medium">안전보건경영</a>
+              <a href="management.html#eco-quality" class="block py-1 text-brand-teal font-medium">환경 및 품질경영</a>
+              <a href="management.html#ethics" class="block py-1">윤리 및 준법경영</a>
+            </div>
+          </div>
+
+          <div class="border-b border-slate-100 pb-3">
+            <button class="mobile-dropdown-btn w-full flex justify-between items-center py-2 text-base font-bold text-slate-800">
+              인재채용
+              <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-slate-400 transition-transform"></i>
+            </button>
+            <div class="hidden pl-4 py-2 space-y-2 text-sm text-slate-600">
+              <a href="recruit.html#ideal" class="block py-1">토방 인재상</a>
+              <a href="recruit.html#welfare" class="block py-1">직무 및 복리후생</a>
+              <a href="recruit.html#notice" class="block py-1">채용공고 및 프로세스</a>
+            </div>
+          </div>
+
+          <div class="border-b border-slate-100 pb-3">
+            <button class="mobile-dropdown-btn w-full flex justify-between items-center py-2 text-base font-bold text-slate-800">
+              자료실
+              <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-slate-400 transition-transform"></i>
+            </button>
+            <div class="hidden pl-4 py-2 space-y-2 text-sm text-slate-600">
+              <a href="resources.html#news" class="block py-1">사내소식 및 보도자료</a>
+              <button type="button" class="btn-open-request-profile block py-1 font-semibold text-brand-navy text-left w-full">지명원 신청</button>
+              <a href="resources.html#contact" class="block py-1">문의 및 FAQ</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6 bg-slate-50 border-t border-slate-100">
+        <button type="button" class="btn-open-request-profile w-full py-3 bg-brand-navy text-white rounded-xl font-bold flex items-center justify-center shadow-lg">
+          <i data-lucide="file-signature" class="w-4 h-4 mr-2 text-brand-amber"></i>
+          공식 지명원 온라인 신청
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SUBPAGE HERO BANNER ================= -->
+  <section class="relative bg-brand-navy-dark text-white py-16 lg:py-20 overflow-hidden">
+    <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(rgba(255,255,255,0.25) 1px, transparent 1px); background-size: 28px 28px;"></div>
+    <div class="absolute -right-24 -top-24 w-96 h-96 bg-brand-teal/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-6">
+      <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-brand-teal-light text-xs font-bold tracking-wider mb-4">
+        <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+        <span>PRIVACY POLICY · 「개인정보 보호법」 제30조 준수</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-4">
+        개인정보처리방침
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl break-keep">
+        <strong class="text-white font-semibold">(주)토방건설</strong>(이하 '회사'라 함)은 「개인정보 보호법」 제30조에 따라 정보주체의 개인정보를 보호하고 이와 관련한 고충을 신속하고 원활하게 처리할 수 있도록 다음과 같이 개인정보 처리방침을 수립·공개합니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="max-w-5xl mx-auto px-6 py-12 lg:py-16 space-y-8">
+
+    <!-- 빠른 조항 이동 (목차) -->
+    <nav aria-label="개인정보처리방침 목차" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-7">
+      <div class="flex items-center space-x-2 text-brand-navy font-bold text-sm mb-4">
+        <i data-lucide="list" class="w-4 h-4 text-brand-teal"></i>
+        <span>조항 바로가기</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+        <a href="#article-1" class="px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-brand-navy hover:text-white text-slate-700 font-medium transition flex items-center justify-between group">
+          <span>제1조 개인정보의 처리 목적</span>
+          <i data-lucide="arrow-down-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-teal"></i>
+        </a>
+        <a href="#article-2" class="px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-brand-navy hover:text-white text-slate-700 font-medium transition flex items-center justify-between group">
+          <span>제2조 처리 항목 및 보유기간</span>
+          <i data-lucide="arrow-down-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-teal"></i>
+        </a>
+        <a href="#article-3" class="px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-brand-navy hover:text-white text-slate-700 font-medium transition flex items-center justify-between group">
+          <span>제3조 개인정보의 제3자 제공</span>
+          <i data-lucide="arrow-down-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-teal"></i>
+        </a>
+        <a href="#article-4" class="px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-brand-navy hover:text-white text-slate-700 font-medium transition flex items-center justify-between group">
+          <span>제4조 개인정보 처리의 위탁</span>
+          <i data-lucide="arrow-down-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-teal"></i>
+        </a>
+        <a href="#article-5" class="px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-brand-navy hover:text-white text-slate-700 font-medium transition flex items-center justify-between group">
+          <span>제5조 파기 절차 및 방법</span>
+          <i data-lucide="arrow-down-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-teal"></i>
+        </a>
+        <a href="#article-6" class="px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-brand-navy hover:text-white text-slate-700 font-medium transition flex items-center justify-between group">
+          <span>제6조 정보주체의 권리·의무</span>
+          <i data-lucide="arrow-down-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-teal"></i>
+        </a>
+        <a href="#article-7" class="px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-brand-navy hover:text-white text-slate-700 font-medium transition flex items-center justify-between group">
+          <span>제7조 안전성 확보조치</span>
+          <i data-lucide="arrow-down-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-teal"></i>
+        </a>
+        <a href="#article-8" class="px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-brand-navy hover:text-white text-slate-700 font-medium transition flex items-center justify-between group">
+          <span>제8조 쿠키의 설치·운영 및 거부</span>
+          <i data-lucide="arrow-down-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-teal"></i>
+        </a>
+        <a href="#article-9" class="px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-brand-navy hover:text-white text-slate-700 font-medium transition flex items-center justify-between group">
+          <span>제9조 개인정보 보호책임자</span>
+          <i data-lucide="arrow-down-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-teal"></i>
+        </a>
+        <a href="#article-10" class="px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-brand-navy hover:text-white text-slate-700 font-medium transition flex items-center justify-between group">
+          <span>제10조 권익침해 구제방법</span>
+          <i data-lucide="arrow-down-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-teal"></i>
+        </a>
+        <a href="#article-11" class="px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-brand-navy hover:text-white text-slate-700 font-medium transition flex items-center justify-between group">
+          <span>제11조 처리방침의 변경</span>
+          <i data-lucide="arrow-down-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-teal"></i>
+        </a>
+      </div>
+    </nav>
+
+    <!-- 제1조 -->
+    <section id="article-1" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
+      <div class="flex items-center space-x-3 mb-4">
+        <span class="px-2.5 py-1 rounded-lg bg-brand-navy text-white text-xs font-bold">제1조</span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">개인정보의 처리 목적</h2>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed mb-5 break-keep">
+        회사는 다음의 목적을 위하여 최소한의 개인정보를 처리합니다. 처리하고 있는 개인정보는 다음의 목적 이외의 용도로는 이용되지 않으며, 이용 목적이 변경되는 경우에는 「개인정보 보호법」 제18조에 따라 별도의 동의를 받는 등 필요한 조치를 이행합니다.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <div class="text-sm font-bold text-brand-navy mb-1">1. 지명원 온라인 신청 처리</div>
+          <p class="text-xs text-slate-600 leading-relaxed">공식 지명원 발송을 위한 신청자 확인, 검토 및 이메일 회신</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <div class="text-sm font-bold text-brand-navy mb-1">2. 고객 및 공사·견적 문의 응대</div>
+          <p class="text-xs text-slate-600 leading-relaxed">공사 견적, 기술 문의, 일반 상담 접수 및 처리 결과 회신</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <div class="text-sm font-bold text-brand-navy mb-1">3. 사이버신문고 운영</div>
+          <p class="text-xs text-slate-600 leading-relaxed">윤리·준법경영 관련 제보 접수, 사실관계 조사 및 처리 결과 안내(실명 제보 시)</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <div class="text-sm font-bold text-brand-navy mb-1">4. 인재채용 전형 진행</div>
+          <p class="text-xs text-slate-600 leading-relaxed">입사지원서 접수, 서류·면접 전형 진행, 합격 여부 통보 및 채용 안내</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 제2조 -->
+    <section id="article-2" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
+      <div class="flex items-center space-x-3 mb-4">
+        <span class="px-2.5 py-1 rounded-lg bg-brand-navy text-white text-xs font-bold">제2조</span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">처리하는 개인정보의 항목 및 보유·이용기간</h2>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed mb-5 break-keep">
+        회사는 법령에 따른 개인정보 보유·이용기간 또는 정보주체로부터 개인정보를 수집 시에 동의받은 보유·이용기간 내에서 개인정보를 처리·보유합니다.
+      </p>
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-brand-navy text-white">
+              <th class="py-3.5 px-4 font-bold w-36 sm:w-44">구분</th>
+              <th class="py-3.5 px-4 font-bold">수집·처리 항목</th>
+              <th class="py-3.5 px-4 font-bold w-48 sm:w-64">보유 및 이용기간</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3.5 px-4 font-bold text-slate-900 bg-slate-50/50">지명원 신청</td>
+              <td class="py-3.5 px-4">소속(회사명), 성명(담당자명), 연락처, 이메일, 신청목적</td>
+              <td class="py-3.5 px-4"><strong class="text-brand-teal-dark">발송 완료 후 1년</strong><br><span class="text-xs text-slate-500">(정보주체 삭제 요청 시 지체 없이 파기)</span></td>
+            </tr>
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3.5 px-4 font-bold text-slate-900 bg-slate-50/50">고객·견적 문의</td>
+              <td class="py-3.5 px-4">성명(담당자명), 소속(회사명), 연락처, 이메일, 문의내용</td>
+              <td class="py-3.5 px-4"><strong class="text-brand-teal-dark">문의 처리 완료 후 1년</strong><br><span class="text-xs text-slate-500">(단, 계약 체결 시 관련 법령에 따름)</span></td>
+            </tr>
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3.5 px-4 font-bold text-slate-900 bg-slate-50/50">사이버신문고</td>
+              <td class="py-3.5 px-4">(실명 제보 시) 성명, 연락처, 이메일, 제보내용 <span class="text-xs text-slate-500">※ 익명 제보 시 미수집</span></td>
+              <td class="py-3.5 px-4"><strong class="text-brand-teal-dark">제보 조사 및 처리 종결 후 1년</strong></td>
+            </tr>
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3.5 px-4 font-bold text-slate-900 bg-slate-50/50">인재채용 지원</td>
+              <td class="py-3.5 px-4">성명, 생년월일, 연락처, 이메일, 주소, 학력·경력·자격사항 등 지원서 기재 항목</td>
+              <td class="py-3.5 px-4"><strong class="text-brand-teal-dark">채용 여부 확정 후 180일 이내</strong><br><span class="text-xs text-slate-500">(「채용절차의 공정화에 관한 법률」 준용)</span></td>
+            </tr>
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3.5 px-4 font-bold text-slate-900 bg-slate-50/50">자동 수집 항목</td>
+              <td class="py-3.5 px-4">접속 IP 정보, 쿠키(Cookie), 서비스 이용 기록, 접속 로그</td>
+              <td class="py-3.5 px-4"><strong class="text-brand-teal-dark">3개월</strong><br><span class="text-xs text-slate-500">(「통신비밀보호법」 준용)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 제3조 -->
+    <section id="article-3" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
+      <div class="flex items-center space-x-3 mb-4">
+        <span class="px-2.5 py-1 rounded-lg bg-brand-navy text-white text-xs font-bold">제3조</span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">개인정보의 제3자 제공</h2>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed break-keep">
+        회사는 정보주체의 개인정보를 제1조(개인정보의 처리 목적)에서 명시한 범위 내에서만 처리하며, 정보주체의 사전 동의나 법률의 특별한 규정 등 「개인정보 보호법」 제17조 및 제18조에 해당하는 경우를 제외하고는 개인정보를 제3자에게 제공하지 않습니다.
+      </p>
+    </section>
+
+    <!-- 제4조 -->
+    <section id="article-4" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
+      <div class="flex items-center space-x-3 mb-4">
+        <span class="px-2.5 py-1 rounded-lg bg-brand-navy text-white text-xs font-bold">제4조</span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">개인정보 처리의 위탁</h2>
+      </div>
+      <div class="space-y-3 text-sm text-slate-600 leading-relaxed break-keep">
+        <p>
+          ① 회사는 원칙적으로 이용자의 동의 없이 개인정보 처리를 외부에 위탁하지 않으며, 향후 위탁 필요시 본 방침을 통해 지체없이 공개하겠습니다.</p>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm space-y-1.5">
+          <div><strong class="text-slate-900">• 수탁업체:</strong> <span class="text-brand-teal-dark font-semibold">없음</span></div>
+          <div><strong class="text-slate-900">• 위탁업무 내용:</strong>&nbsp;없음</div>
+        </div>
+        <p>
+          ② 회사는 위탁계약 체결 시 「개인정보 보호법」 제26조에 따라 위탁업무 수행목적 외 개인정보 처리금지, 기술적·관리적 보호조치, 재위탁 제한, 수탁자에 대한 관리·감독, 손해배상 등 책임에 관한 사항을 문서에 명시하고 수탁자가 개인정보를 안전하게 처리하는지를 감독합니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- 제5조 -->
+    <section id="article-5" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
+      <div class="flex items-center space-x-3 mb-4">
+        <span class="px-2.5 py-1 rounded-lg bg-brand-navy text-white text-xs font-bold">제5조</span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">개인정보의 파기 절차 및 방법</h2>
+      </div>
+      <div class="space-y-3 text-sm text-slate-600 leading-relaxed break-keep">
+        <p>① 회사는 개인정보 보유기간의 경과, 처리목적 달성 등 개인정보가 불필요하게 되었을 때에는 지체 없이 해당 개인정보를 파기합니다.</p>
+        <p>② 개인정보 파기의 절차 및 방법은 다음과 같습니다.</p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong class="text-slate-900">파기절차:</strong> 파기 사유가 발생한 개인정보를 선정하고, 회사의 개인정보 보호책임자의 승인을 받아 파기합니다.</li>
+          <li><strong class="text-slate-900">파기방법:</strong> 전자적 파일 형태로 기록·저장된 개인정보는 기록을 재생할 수 없도록 기술적 방법을 사용하여 영구 삭제하며, 종이 문서에 기록·저장된 개인정보는 분쇄기로 분쇄하거나 소각하여 파기합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 제6조 -->
+    <section id="article-6" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
+      <div class="flex items-center space-x-3 mb-4">
+        <span class="px-2.5 py-1 rounded-lg bg-brand-navy text-white text-xs font-bold">제6조</span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">정보주체와 법정대리인의 권리·의무 및 행사방법</h2>
+      </div>
+      <div class="space-y-3 text-sm text-slate-600 leading-relaxed break-keep">
+        <p>① 정보주체는 회사에 대해 언제든지 개인정보 열람·정정·삭제·처리정지 요구 등의 권리를 행사할 수 있습니다.</p>
+        <p>② 권리 행사는 회사에 대해 서면, 전화, 전자우편, 팩스 등을 통하여 하실 수 있으며 회사는 이에 대해 지체 없이 조치하겠습니다.</p>
+        <p>③ 권리 행사는 정보주체의 법정대리인이나 위임을 받은 자 등 대리인을 통하여 하실 수 있으며, 이 경우 「개인정보 처리 방법에 관한 고시」 별지 제11호 서식에 따른 위임장을 제출하셔야 합니다.</p>
+      </div>
+    </section>
+
+    <!-- 제7조 -->
+    <section id="article-7" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
+      <div class="flex items-center space-x-3 mb-4">
+        <span class="px-2.5 py-1 rounded-lg bg-brand-navy text-white text-xs font-bold">제7조</span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">개인정보의 안전성 확보조치</h2>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed mb-5 break-keep">
+        회사는 개인정보의 안전성 확보를 위해 다음과 같은 조치를 취하고 있습니다.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <div class="text-xs font-bold text-brand-teal uppercase tracking-wider mb-1">Administrative</div>
+          <div class="text-sm font-bold text-slate-900 mb-1.5">1. 관리적 조치</div>
+          <p class="text-xs text-slate-600 leading-relaxed">내부관리계획 수립·시행, 개인정보 취급 직원의 최소화 및 정기적 직원 교육</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <div class="text-xs font-bold text-brand-teal uppercase tracking-wider mb-1">Technical</div>
+          <div class="text-sm font-bold text-slate-900 mb-1.5">2. 기술적 조치</div>
+          <p class="text-xs text-slate-600 leading-relaxed">개인정보처리시스템 접근권한 관리, 접근통제시스템 설치, 고유식별정보 암호화, 보안프로그램 설치 및 주기적 갱신</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <div class="text-xs font-bold text-brand-teal uppercase tracking-wider mb-1">Physical</div>
+          <div class="text-sm font-bold text-slate-900 mb-1.5">3. 물리적 조치</div>
+          <p class="text-xs text-slate-600 leading-relaxed">전산실, 자료보관실 등 개인정보 보관 장소에 대한 비인가자 출입 통제</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 제8조 -->
+    <section id="article-8" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
+      <div class="flex items-center space-x-3 mb-4">
+        <span class="px-2.5 py-1 rounded-lg bg-brand-navy text-white text-xs font-bold">제8조</span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">개인정보 자동 수집 장치의 설치·운영 및 거부에 관한 사항</h2>
+      </div>
+      <div class="space-y-3 text-sm text-slate-600 leading-relaxed break-keep">
+        <p>① 회사는 이용자에게 개별적인 맞춤서비스를 제공하고 이용 환경을 개선하기 위해 이용정보를 저장하고 수시로 불러오는 '쿠키(Cookie)'를 사용할 수 있습니다.</p>
+        <p>② 이용자는 웹 브라우저 옵션 설정을 통해 쿠키 저장을 거부할 수 있습니다. 다만, 쿠키 저장을 거부할 경우 일부 서비스 이용에 어려움이 발생할 수 있습니다.</p>
+        <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+          <li><strong class="text-slate-900">Chrome:</strong> 설정 &gt; 개인 정보 보호 및 보안 &gt; 서드파티 쿠키(또는 인터넷 사용 기록 삭제)</li>
+          <li><strong class="text-slate-900">Edge:</strong> 설정 &gt; 쿠키 및 사이트 권한 &gt; 쿠키 및 사이트 데이터 관리 및 삭제</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 제9조 -->
+    <section id="article-9" class="scroll-mt-28 bg-white rounded-2xl border-2 border-brand-navy/15 shadow-sm p-6 sm:p-8">
+      <div class="flex items-center space-x-3 mb-4">
+        <span class="px-2.5 py-1 rounded-lg bg-brand-teal text-white text-xs font-bold">제9조</span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">개인정보 보호책임자 및 담당부서</h2>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed mb-5 break-keep">
+        회사는 개인정보 처리에 관한 업무를 총괄해서 책임지고, 개인정보 처리와 관련한 정보주체의 불만처리 및 피해구제 등을 위하여 아래와 같이 개인정보 보호책임자 및 담당부서를 지정하고 있습니다.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 rounded-xl p-5 border border-slate-200/80 text-xs sm:text-sm">
+        <div class="space-y-2">
+          <div class="text-xs font-bold text-brand-navy uppercase tracking-wider">회사 정보</div>
+          <div><strong class="text-slate-900">회사명:</strong> (주)토방건설 (대표자: 조병상, 조병구)</div>
+          <div><strong class="text-slate-900">소재지:</strong> 서울시 강남구 밤고개로1길 10, 수서현대벤쳐빌 1915호</div>
+        </div>
+        <div class="space-y-2 border-t md:border-t-0 md:border-l border-slate-200 pt-3 md:pt-0 md:pl-5">
+          <div class="text-xs font-bold text-brand-teal uppercase tracking-wider">개인정보 보호책임자</div>
+          <div><strong class="text-slate-900">성명 / 직책:</strong> <span class="text-brand-teal-dark font-semibold">[이윤상 / 차장]</span></div>
+          <div><strong class="text-slate-900">담당부서:</strong> <span class="text-brand-teal-dark font-semibold">[관리부]</span></div>
+          <div><strong class="text-slate-900">전화 / 팩스:</strong> 02-3411-7001~2 / 02-3411-7010</div>
+          <div><strong class="text-slate-900">이메일:</strong> <a href="mailto:tobang7001@naver.com" class="text-brand-navy underline hover:text-brand-teal">tobang7001@naver.com</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 제10조 -->
+    <section id="article-10" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
+      <div class="flex items-center space-x-3 mb-4">
+        <span class="px-2.5 py-1 rounded-lg bg-brand-navy text-white text-xs font-bold">제10조</span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">권익침해 구제방법</h2>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed mb-5 break-keep">
+        정보주체는 개인정보침해로 인한 구제를 받기 위하여 개인정보분쟁조정위원회, 한국인터넷진흥원 개인정보침해신고센터 등에 분쟁해결이나 상담 등을 신청할 수 있습니다.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between">
+          <div>
+            <div class="font-bold text-slate-900">개인정보분쟁조정위원회</div>
+            <div class="text-xs text-slate-500 mt-0.5">www.kopico.go.kr</div>
+          </div>
+          <span class="font-extrabold text-brand-navy">(국번없이) 1833-6972</span>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between">
+          <div>
+            <div class="font-bold text-slate-900">개인정보침해신고센터</div>
+            <div class="text-xs text-slate-500 mt-0.5">privacy.kisa.go.kr</div>
+          </div>
+          <span class="font-extrabold text-brand-navy">(국번없이) 118</span>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between">
+          <div>
+            <div class="font-bold text-slate-900">대검찰청 사이버수사과</div>
+            <div class="text-xs text-slate-500 mt-0.5">www.spo.go.kr</div>
+          </div>
+          <span class="font-extrabold text-brand-navy">(국번없이) 1301</span>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between">
+          <div>
+            <div class="font-bold text-slate-900">경찰청 사이버수사국</div>
+            <div class="text-xs text-slate-500 mt-0.5">ecrm.police.go.kr</div>
+          </div>
+          <span class="font-extrabold text-brand-navy">(국번없이) 182</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 제11조 -->
+    <section id="article-11" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
+      <div class="flex items-center space-x-3 mb-3">
+        <span class="px-2.5 py-1 rounded-lg bg-brand-navy text-white text-xs font-bold">제11조</span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">개인정보 처리방침의 변경</h2>
+      </div>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        이 개인정보 처리방침은 <strong class="text-brand-navy">2026년 12월 01일</strong>부터 적용됩니다.
+      </p>
+    </section>
+
+    <!-- 하단 홈 이동 버튼 -->
+    <div class="pt-4 flex justify-center">
+      <a href="index.html" class="inline-flex items-center px-6 py-3 rounded-xl bg-brand-navy hover:bg-brand-navy-light text-white text-sm font-bold shadow-md transition">
+        <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i>
+        메인 페이지로 돌아가기
+      </a>
+    </div>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-brand-navy-dark text-slate-400 text-xs border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-10 mb-12">
+
+        <!-- Company Info -->
+        <div class="md:col-span-2 space-y-4">
+          <div class="flex items-center space-x-3">
+            <img src="assets/images/logo.jpg" alt="토방건설" class="w-9 h-9 object-contain rounded bg-white p-0.5">
+            <span class="text-xl font-bold text-white tracking-tight">(주)토방건설</span>
+          </div>
+          <div class="text-slate-400 space-y-1">
+            <p>본사: 서울시 강남구 밤고개로1길10 수서현대벤쳐빌 1915호</p>
+            <p>대표자: 조병상, 조병구 | 사업자등록번호: 214-81-248995</p>
+            <p>대표전화: 02-3411-7001~2 | 팩스: 02-3411-7010</p>
+            <p>이메일: tobang7001@naver.com</p>
+          </div>
+        </div>
+
+        <!-- Links 1: 회사 및 사업 -->
+        <div>
+          <h4 class="text-sm font-bold text-white mb-4">회사 &amp; 사업</h4>
+          <ul class="space-y-2.5">
+            <li><a href="about.html#ceo" class="hover:text-white transition">CEO 인사말</a></li>
+            <li><a href="about.html#vision" class="hover:text-white transition">비전 및 핵심가치</a></li>
+            <li><a href="business.html#active-projects" class="hover:text-white transition">진행중인 현장</a></li>
+            <li><a href="business.html#performance" class="hover:text-white transition">공사수행실적</a></li>
+            <li><a href="business.html#capacity" class="hover:text-white transition">시공능력 순위확인서</a></li>
+            <li><a href="business.html#licenses" class="hover:text-white transition">보유면허 현황</a></li>
+          </ul>
+        </div>
+
+        <!-- Links 2: 경영 및 자료실 -->
+        <div>
+          <h4 class="text-sm font-bold text-white mb-4">경영 &amp; 자료실</h4>
+          <ul class="space-y-2.5">
+            <li><a href="management.html#safety" class="hover:text-white transition">안전보건경영</a></li>
+            <li><a href="management.html#eco-quality" class="hover:text-white transition">환경 및 품질경영</a></li>
+            <li><a href="management.html#ethics" class="hover:text-white transition">윤리 및 준법경영</a></li>
+            <li><button type="button" class="btn-open-request-profile hover:text-white transition font-medium text-brand-amber">지명원 신청</button></li>
+          </ul>
+        </div>
+
+        <!-- Links 3: 고객문의 & 인증 -->
+        <div>
+          <h4 class="text-sm font-bold text-white mb-4">고객지원</h4>
+          <ul class="space-y-2.5">
+            <li><a href="resources.html#contact" class="hover:text-white transition">공사 견적 및 기술 문의</a></li>
+            <li><a href="recruit.html#notice" class="hover:text-white transition">인재채용 공고</a></li>
+            <li><a href="about.html#location" class="hover:text-white transition">찾아오시는 길</a></li>
+          </ul>
+          <div class="mt-6 pt-4 border-t border-white/10">
+            <button type="button" class="btn-open-sinmungo-modal hover:text-white transition font-medium text-brand-amber cursor-pointer">사이버신문고</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-400">
+        <p>© 2026 TOBANG CONSTRUCTION CO., LTD. ALL RIGHTS RESERVED.</p>
+        <div class="flex space-x-6 mt-4 sm:mt-0">
+          <a href="privacy.html" class="font-bold text-white hover:text-brand-teal-light transition">개인정보처리방침</a>
+          <a href="email-refusal.html" target="_blank" rel="noopener noreferrer" class="btn-open-email-refusal hover:text-white transition">이메일무단수집거부</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/site-edits.js"></script>
+  <script src="assets/js/editor.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+  </script>
+
+
+
+
+
+
+</body></html>

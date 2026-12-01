@@ -1,0 +1,935 @@
+﻿<!DOCTYPE html>
+<html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>회사소개 | (주)토방건설</title>
+  <meta name="description" content="(주)토방건설의 CEO 인사말, 비전 및 핵심가치, 연혁, 조직도, 찾아오시는 길을 소개합니다.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#121331',
+              'navy-light': '#1e214d',
+              'navy-dark': '#0a0b1c',
+              teal: '#0d9488',
+              'teal-light': '#14b8a6',
+              amber: '#f59e0b',
+              'amber-dark': '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-brand-teal selection:text-white">
+
+  <!-- TOP BAR -->
+  <div class="bg-brand-navy-dark text-slate-300 text-xs py-2 border-b border-white/10 hidden md:block">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+      <div class="flex items-center space-x-6">
+        <span class="flex items-center"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-brand-amber mr-1.5"></i> 무재해 안전보건경영 실천기업</span>
+        <span class="flex items-center"><i data-lucide="award" class="w-3.5 h-3.5 text-brand-teal mr-1.5"></i> ISO 9001 / 14001 / 45001 인증</span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="resources.html#contact" class="hover:text-white transition">고객문의</a>
+        <span class="text-white/20">|</span>
+        <button type="button" class="btn-open-request-profile hover:text-white transition flex items-center font-semibold text-brand-teal">
+          <i data-lucide="file-signature" class="w-3.5 h-3.5 mr-1"></i>지명원 신청
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header id="main-header" class="sticky top-0 z-50 glass-header border-b border-slate-100 transition-all duration-300 py-4">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <a href="index.html" class="flex items-center space-x-3.5 group">
+        <img src="assets/images/logo.jpg" alt="(주)토방건설" class="w-10 h-10 object-contain rounded-md shadow-sm border border-slate-200 group-hover:scale-105 transition-transform">
+        <div class="flex flex-col">
+          <span class="text-2xl font-black tracking-tight text-brand-navy flex items-center">
+            (주)토방건설
+            <span class="ml-2 w-1.5 h-1.5 rounded-full bg-brand-teal"></span>
+          </span>
+          <span class="text-[10px] tracking-widest text-slate-500 uppercase font-medium -mt-1">Tobang Construction Co., Ltd.</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center space-x-8">
+        <!-- 1. 회사소개 (Active) -->
+        <div class="relative group py-2">
+          <a href="about.html" class="flex items-center text-[15px] font-bold text-brand-teal border-b-2 border-brand-teal pb-1">
+            회사소개
+            <i data-lucide="chevron-down" class="w-4 h-4 ml-1 text-brand-teal transition group-hover:rotate-180"></i>
+          </a>
+          <div class="absolute top-full left-0 hidden group-hover:block w-48 bg-white border border-slate-100 rounded-xl shadow-xl py-3 animate-fade-in z-50">
+            <a href="about.html#ceo" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition font-medium">CEO 인사말</a>
+            <a href="about.html#vision" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition font-medium">비전 및 핵심가치</a>
+            <a href="about.html#history" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition font-medium">회사 연혁</a>
+            <a href="about.html#organization" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition font-medium">조직도</a>
+            <a href="about.html#location" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition font-medium">찾아오시는 길</a>
+          </div>
+        </div>
+
+        <!-- 2. 사업활동 -->
+        <div class="relative group py-2">
+          <a href="business.html" class="flex items-center text-[15px] font-semibold text-slate-700 group-hover:text-brand-navy transition">
+            사업활동
+            <i data-lucide="chevron-down" class="w-4 h-4 ml-1 text-slate-400 group-hover:text-brand-navy transition group-hover:rotate-180"></i>
+          </a>
+          <div class="absolute top-full left-0 hidden group-hover:block w-52 bg-white border border-slate-100 rounded-xl shadow-xl py-3 animate-fade-in z-50">
+            <a href="business.html#active-projects" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition font-medium flex items-center justify-between">
+              <span>진행중인 현장</span>
+              <span class="w-2 h-2 rounded-full bg-brand-teal animate-pulse"></span>
+            </a>
+            <a href="business.html#performance" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition font-medium">
+              공사수행실적
+            </a>
+            <a href="business.html#capacity" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition font-medium">
+              시공능력
+            </a>
+            <a href="business.html#licenses" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition font-medium">
+              보유면허
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. 경영활동 -->
+        <div class="relative group py-2">
+          <a href="management.html" class="flex items-center text-[15px] font-semibold text-slate-700 group-hover:text-brand-navy transition">
+            경영활동
+            <i data-lucide="chevron-down" class="w-4 h-4 ml-1 text-slate-400 group-hover:text-brand-navy transition group-hover:rotate-180"></i>
+          </a>
+          <div class="absolute top-full left-0 hidden group-hover:block w-52 bg-white border border-slate-100 rounded-xl shadow-xl py-3 animate-fade-in z-50">
+            <a href="management.html#safety" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition font-medium">안전보건경영</a>
+            <a href="management.html#eco-quality" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition font-medium">환경 및 품질경영</a>
+            <a href="management.html#ethics" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition font-medium">윤리 및 준법경영</a>
+          </div>
+        </div>
+
+        <!-- 4. 인재채용 -->
+        <div class="relative group py-2">
+          <a href="recruit.html" class="flex items-center text-[15px] font-semibold text-slate-700 group-hover:text-brand-navy transition">
+            인재채용
+            <i data-lucide="chevron-down" class="w-4 h-4 ml-1 text-slate-400 group-hover:text-brand-navy transition group-hover:rotate-180"></i>
+          </a>
+          <div class="absolute top-full left-0 hidden group-hover:block w-48 bg-white border border-slate-100 rounded-xl shadow-xl py-3 animate-fade-in z-50">
+            <a href="recruit.html#ideal" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition font-medium">토방 인재상</a>
+            <a href="recruit.html#welfare" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition font-medium">직무 및 복리후생</a>
+            <a href="recruit.html#notice" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition font-medium">채용 공고 &amp; 프로세스</a>
+          </div>
+        </div>
+
+        <!-- 5. 자료실 -->
+        <div class="relative group py-2">
+          <a href="resources.html" class="flex items-center text-[15px] font-semibold text-slate-700 group-hover:text-brand-navy transition">
+            자료실
+            <i data-lucide="chevron-down" class="w-4 h-4 ml-1 text-slate-400 group-hover:text-brand-navy transition group-hover:rotate-180"></i>
+          </a>
+          <div class="absolute top-full right-0 hidden group-hover:block w-52 bg-white border border-slate-100 rounded-xl shadow-xl py-3 animate-fade-in z-50">
+            <a href="resources.html#news" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition font-medium">사내소식 및 보도자료</a>
+            <button type="button" class="btn-open-request-profile w-full text-left px-4 py-2 text-sm text-brand-navy font-semibold hover:bg-slate-50 transition flex items-center justify-between">
+              지명원 신청
+              <span class="text-[10px] bg-brand-teal/10 text-brand-teal px-1.5 py-0.5 rounded">신청서</span>
+            </button>
+            <a href="resources.html#contact" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition font-medium">문의 및 FAQ</a>
+          </div>
+        </div>
+      </nav>
+
+      <button id="mobile-menu-btn" class="lg:hidden p-2 text-slate-700 hover:text-brand-navy">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU DRAWER -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden">
+    <div class="fixed inset-y-0 right-0 w-full max-w-sm bg-white shadow-2xl flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="p-6 flex items-center justify-between border-b border-slate-100">
+          <div class="flex items-center space-x-2">
+            <img src="assets/images/logo.jpg" alt="로고" class="w-8 h-8 object-contain rounded">
+            <span class="font-bold text-lg text-brand-navy">(주)토방건설</span>
+          </div>
+          <button id="close-menu-btn" class="p-2 text-slate-500 hover:text-slate-800">
+            <i data-lucide="x" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+        <div class="px-6 py-4 space-y-4">
+          <!-- 1. 회사소개 -->
+          <div class="border-b border-slate-100 pb-3">
+            <button class="mobile-dropdown-btn w-full flex justify-between items-center py-2 text-base font-bold text-slate-800 text-brand-teal">
+              회사소개
+              <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-slate-400 transition-transform rotate-180"></i>
+            </button>
+            <div class="pl-4 py-2 space-y-2 text-sm text-slate-600">
+              <a href="about.html#ceo" class="block py-1">CEO 인사말</a>
+              <a href="about.html#vision" class="block py-1">비전 및 핵심가치</a>
+              <a href="about.html#history" class="block py-1">회사 연혁</a>
+              <a href="about.html#organization" class="block py-1">조직도</a>
+              <a href="about.html#location" class="block py-1">찾아오시는 길</a>
+            </div>
+          </div>
+
+          <!-- 2. 사업활동 -->
+          <div class="border-b border-slate-100 pb-3">
+            <button class="mobile-dropdown-btn w-full flex justify-between items-center py-2 text-base font-bold text-slate-800">
+              사업활동
+              <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-slate-400 transition-transform"></i>
+            </button>
+            <div class="hidden pl-4 py-2 space-y-2 text-sm text-slate-600">
+              <a href="business.html#active-projects" class="block py-1 flex items-center justify-between">
+                <span>진행중인 현장</span>
+                <span class="w-2 h-2 rounded-full bg-brand-teal animate-pulse"></span>
+              </a>
+              <a href="business.html#performance" class="block py-1">
+                공사수행실적
+              </a>
+              <a href="business.html#capacity" class="block py-1">
+                시공능력
+              </a>
+              <a href="business.html#licenses" class="block py-1">
+                보유면허
+              </a>
+            </div>
+          </div>
+
+          <!-- 3. 경영활동 -->
+          <div class="border-b border-slate-100 pb-3">
+            <button class="mobile-dropdown-btn w-full flex justify-between items-center py-2 text-base font-bold text-slate-800">
+              경영활동
+              <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-slate-400 transition-transform"></i>
+            </button>
+            <div class="hidden pl-4 py-2 space-y-2 text-sm text-slate-600">
+              <a href="management.html#safety" class="block py-1 text-brand-amber-dark font-medium">안전보건경영</a>
+              <a href="management.html#eco-quality" class="block py-1 text-brand-teal font-medium">환경 및 품질경영</a>
+              <a href="management.html#ethics" class="block py-1">윤리 및 준법경영</a>
+            </div>
+          </div>
+
+          <!-- 4. 인재채용 -->
+          <div class="border-b border-slate-100 pb-3">
+            <button class="mobile-dropdown-btn w-full flex justify-between items-center py-2 text-base font-bold text-slate-800">
+              인재채용
+              <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-slate-400 transition-transform"></i>
+            </button>
+            <div class="hidden pl-4 py-2 space-y-2 text-sm text-slate-600">
+              <a href="recruit.html#ideal" class="block py-1">토방 인재상</a>
+              <a href="recruit.html#welfare" class="block py-1">직무 및 복리후생</a>
+              <a href="recruit.html#notice" class="block py-1">채용 공고 &amp; 프로세스</a>
+            </div>
+          </div>
+
+          <!-- 5. 자료실 -->
+          <div class="pb-3">
+            <button class="mobile-dropdown-btn w-full flex justify-between items-center py-2 text-base font-bold text-slate-800">
+              자료실
+              <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-slate-400 transition-transform"></i>
+            </button>
+            <div class="hidden pl-4 py-2 space-y-2 text-sm text-slate-600">
+              <a href="resources.html#news" class="block py-1">사내소식 및 보도자료</a>
+              <button type="button" class="btn-open-request-profile block py-1 font-semibold text-brand-navy text-left w-full">지명원 신청</button>
+              <a href="resources.html#contact" class="block py-1">문의 및 FAQ</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6 border-t border-slate-100 space-y-3">
+        <button type="button" class="btn-open-request-profile w-full py-3 bg-brand-navy text-white font-semibold rounded-xl flex items-center justify-center">
+          <i data-lucide="file-signature" class="w-4 h-4 mr-2 text-brand-amber"></i> 공식 지명원 온라인 신청
+        </button>
+        <div class="text-center text-xs text-slate-400">
+          대표전화: 02-3411-7001~2
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBPAGE HERO BANNER -->
+  <section class="bg-brand-navy text-white py-16 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="text-xs text-brand-teal font-semibold tracking-widest uppercase mb-2">About Tobang</div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">회사소개</h1>
+      <p class="text-slate-300 text-sm mt-3 max-w-xl">기본과 원칙을 지키는 정도경영, 단단한 기술력으로 신뢰의 역사를 만들어갑니다.</p>
+    </div>
+    <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-white/5 to-transparent pointer-events-none"></div>
+  </section>
+
+  <!-- SUBPAGE NAV TABS -->
+  <div class="border-b border-slate-200 bg-white sticky top-[73px] z-40 shadow-xs">
+    <div class="max-w-7xl mx-auto px-6 flex space-x-8 overflow-x-auto text-sm font-semibold">
+      <a href="#ceo" class="py-4 text-brand-navy border-b-2 border-brand-navy whitespace-nowrap">CEO 인사말</a>
+      <a href="#vision" class="py-4 text-slate-500 hover:text-slate-900 whitespace-nowrap">비전 및 핵심가치</a>
+      <a href="#history" class="py-4 text-slate-500 hover:text-slate-900 whitespace-nowrap">연혁</a>
+      <a href="#organization" class="py-4 text-slate-500 hover:text-slate-900 whitespace-nowrap">조직도</a>
+      <a href="#location" class="py-4 text-slate-500 hover:text-slate-900 whitespace-nowrap">찾아오시는 길</a>
+    </div>
+  </div>
+
+  <!-- 1. CEO 인사말 -->
+  <section id="ceo" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200">
+            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="토방건설 대표이사" class="w-full h-[450px] object-cover object-top filter grayscale contrast-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy-dark via-transparent to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6 text-white">
+              <span class="text-xs text-brand-teal font-bold uppercase tracking-wider">Representative Director &amp; CEO</span>
+              <h3 class="text-xl font-bold mt-1">대표이사 인사말</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <span class="text-brand-teal font-bold text-xs uppercase tracking-widest">Greeting</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
+            "대지를 딛는 굳건한 기초처럼,<br>
+            <span class="text-brand-teal">원칙과 안전에 타협하지 않는 건설</span>을 실현합니다."
+          </h2>
+          
+          <div class="text-slate-600 text-sm sm:text-base leading-relaxed space-y-4">
+            <p>
+              안녕하십니까. 토방건설 공식 홈페이지를 찾아주신 발주처 관계자 및 고객 여러분께 진심으로 감사드립니다.
+            </p>
+            <p>
+              '토방'이라는 사명에는 흙과 대지라는 건축의 가장 기본적이고 단단한 토대 위에, 사람이 가장 안심하고 머물 수 있는 견고한 공간을 세우겠다는 우리의 본질적인 소명이 담겨 있습니다.
+            </p>
+            <p>
+              토방건설은 건축물의 뼈대와 안전, 내구성을 책임지는 핵심 전문 공종에서 독보적인 시공 기술력을 축적해 왔습니다. 현장의 안전은 어떤 타협도 있을 수 없다는 원칙 아래, 우리는 모든 공정에 엄격한 안전보건경영과 환경·품질경영 <br>시스템을 가동하고 있습니다.
+            </p>
+            <p>
+              앞으로도 토방건설은 정직한 땀방울과 철저한 품질 시공으로 원청사와 발주처로부터 가장 신뢰받는 <br>최고의 건설 파트너로 도약하겠습니다.
+            </p>
+          </div>
+
+          <div class="pt-6 border-t border-slate-100 flex items-center justify-between">
+            <div>
+              <div class="text-xs text-slate-400">(주)토방건설</div>
+              <div class="text-base font-bold text-slate-900 mt-0.5">대표이사 조병상 · 조병구</div>
+            </div>
+            <div class="text-2xl font-serif italic text-brand-navy font-bold">Tobang Co.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 비전 및 핵심가치 -->
+  <section id="vision" class="py-20 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-brand-teal font-bold text-xs uppercase tracking-widest">Vision &amp; Values</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mt-2 mb-4">
+          토방건설의 가치와 미래 비전
+        </h2>
+        <p class="text-slate-600 text-sm">
+          안전, 품질, 환경이 조화를 이루는 전문건설 표준을 정립합니다.
+        </p>
+      </div>
+
+      <!-- Vision Box -->
+      <div class="bg-brand-navy text-white rounded-3xl p-8 sm:p-12 mb-12 text-center shadow-xl relative overflow-hidden">
+        <div class="text-brand-amber text-xs font-bold uppercase tracking-widest mb-3">Our Ultimate Vision</div>
+        <h3 class="text-lg sm:text-xl md:text-[22px] lg:text-[27px] xl:text-3xl font-black leading-tight md:whitespace-nowrap tracking-tight">
+          "대한민국 건설의 뼈대를 지탱하는 최고의 전문건설 엔지니어링 파트너"
+        </h3>
+      </div>
+
+      <!-- 3 Core Values -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <div class="bg-white p-8 rounded-2xl border border-slate-200/90 shadow-sm text-center">
+          <div class="w-16 h-16 rounded-2xl bg-amber-50 text-brand-amber-dark mx-auto flex items-center justify-center mb-6">
+            <i data-lucide="shield" class="w-8 h-8"></i>
+          </div>
+          <h4 class="text-lg font-bold text-slate-900 mb-2">구조적 안전 (Safety First)</h4>
+          <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+            한 사람의 생명도 소홀히 하지 않는 무재해 안전 철학. <br>전 현장 근로자 작업중지권과 스마트 안전 센서링으로 <br>무결점 현장을 실현합니다.
+          </p>
+        </div>
+
+        <div class="bg-white p-8 rounded-2xl border border-slate-200/90 shadow-sm text-center">
+          <div class="w-16 h-16 rounded-2xl bg-teal-50 text-brand-teal mx-auto flex items-center justify-center mb-6">
+            <i data-lucide="check-check" class="w-8 h-8"></i>
+          </div>
+          <h4 class="text-lg font-bold text-slate-900 mb-2">무결점 기술품질 (Flawless Quality)</h4>
+          <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+            정밀 철근 배근, 최적 콘크리트 타설, 최소 오차 시공으로 <br>100년을 견디는 내구성을 완성합니다.
+          </p>
+        </div>
+
+        <div class="bg-white p-8 rounded-2xl border border-slate-200/90 shadow-sm text-center">
+          <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-700 mx-auto flex items-center justify-center mb-6">
+            <i data-lucide="sprout" class="w-8 h-8"></i>
+          </div>
+          <h4 class="text-lg font-bold text-slate-900 mb-2">환경과의 조화 (Eco Harmony)</h4>
+          <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+            친환경 저탄소 자재 채택 및 건설 폐기물 리사이클링 공법을 <br>통해 미래 지속가능한 건설 환경을 조성합니다.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 연혁 -->
+  <section id="history" class="py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <span class="text-brand-teal font-bold text-xs uppercase tracking-widest">History</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mt-2 mb-4">
+          걸어온 도전과 성장의 발자취
+        </h2>
+        
+        <!-- Sort Toggle Buttons -->
+        <div class="inline-flex p-1 bg-slate-100 rounded-xl mt-3 border border-slate-200">
+          <button id="btn-history-desc" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition">최신순 (2025 ~ 1989)</button>
+          <button id="btn-history-asc" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-900 transition">창립순 (1989 ~ 2025)</button>
+        </div>
+      </div>
+
+      <!-- History Container (Descending - Default) -->
+      <div id="history-desc" class="space-y-10 relative before:absolute before:inset-0 before:left-8 md:before:left-1/2 before:w-0.5 before:bg-slate-200">
+        
+        <!-- 2025년 -->
+        <div class="relative flex flex-col md:flex-row items-start md:items-center">
+          <div class="md:w-1/2 md:pr-12 md:text-right pl-16 md:pl-0">
+            <span class="text-brand-teal font-extrabold text-sm">2025년</span>
+            <h4 class="text-base font-bold text-slate-900 mt-1">ISO 45001 안전보건경영시스템 인증</h4>
+            <p class="text-xs text-slate-500 mt-1">ISO 14001 환경경영시스템인증</p>
+            <p class="text-xs text-slate-500 mt-0.5">ISO 9001 품질경영시스템 인증</p>
+          </div>
+          <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-brand-teal border-4 border-white shadow"></div>
+          <div class="md:w-1/2 md:pl-12 hidden md:block"></div>
+        </div>
+
+        <!-- 2020년 -->
+        <div class="relative flex flex-col md:flex-row items-start md:items-center">
+          <div class="md:w-1/2 md:pr-12 hidden md:block"></div>
+          <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-brand-navy border-4 border-white shadow"></div>
+          <div class="md:w-1/2 md:pl-12 pl-16">
+            <span class="text-brand-navy font-bold text-sm">2020년</span>
+            <h4 class="text-base font-bold text-slate-900 mt-1">지역법인 설립</h4>
+            <p class="text-xs text-slate-500 mt-1">대구지역 법인 토방건설(주)</p>
+          </div>
+        </div>
+
+        <!-- 2019년 -->
+        <div class="relative flex flex-col md:flex-row items-start md:items-center">
+          <div class="md:w-1/2 md:pr-12 md:text-right pl-16 md:pl-0">
+            <span class="text-slate-700 font-bold text-sm">2019년</span>
+            <h4 class="text-base font-bold text-slate-900 mt-1">전문건설 면허 취득</h4>
+            <p class="text-xs text-slate-500 mt-1">습식방수공사업</p>
+          </div>
+          <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-slate-400 border-4 border-white shadow"></div>
+          <div class="md:w-1/2 md:pl-12 hidden md:block"></div>
+        </div>
+
+        <!-- 2014년 -->
+        <div class="relative flex flex-col md:flex-row items-start md:items-center">
+          <div class="md:w-1/2 md:pr-12 hidden md:block"></div>
+          <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-slate-400 border-4 border-white shadow"></div>
+          <div class="md:w-1/2 md:pl-12 pl-16">
+            <span class="text-slate-700 font-bold text-sm">2014년</span>
+            <h4 class="text-base font-bold text-slate-900 mt-1">전문건설 면허 취득</h4>
+            <p class="text-xs text-slate-500 mt-1">비계.구조물해체공사업</p>
+          </div>
+        </div>
+
+        <!-- 1991년 -->
+        <div class="relative flex flex-col md:flex-row items-start md:items-center">
+          <div class="md:w-1/2 md:pr-12 md:text-right pl-16 md:pl-0">
+            <span class="text-brand-navy font-bold text-sm">1991년</span>
+            <h4 class="text-base font-bold text-slate-900 mt-1">(주)토방건설 설립</h4>
+          </div>
+          <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-brand-navy border-4 border-white shadow"></div>
+          <div class="md:w-1/2 md:pl-12 hidden md:block"></div>
+        </div>
+
+        <!-- 1989년 -->
+        <div class="relative flex flex-col md:flex-row items-start md:items-center">
+          <div class="md:w-1/2 md:pr-12 hidden md:block"></div>
+          <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-slate-800 border-4 border-white shadow"></div>
+          <div class="md:w-1/2 md:pl-12 pl-16">
+            <span class="text-slate-700 font-bold text-sm">1989년</span>
+            <h4 class="text-base font-bold text-slate-900 mt-1">전문건설 면허 취득</h4>
+            <p class="text-xs text-slate-500 mt-1">철근콘크리트공사업</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- History Container (Ascending - Alternative View) -->
+      <div id="history-asc" class="space-y-10 relative before:absolute before:inset-0 before:left-8 md:before:left-1/2 before:w-0.5 before:bg-slate-200 hidden">
+        
+        <!-- 1989년 -->
+        <div class="relative flex flex-col md:flex-row items-start md:items-center">
+          <div class="md:w-1/2 md:pr-12 md:text-right pl-16 md:pl-0">
+            <span class="text-slate-700 font-bold text-sm">1989년</span>
+            <h4 class="text-base font-bold text-slate-900 mt-1">전문건설 면허 취득</h4>
+            <p class="text-xs text-slate-500 mt-1">철근콘크리트공사업</p>
+          </div>
+          <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-slate-800 border-4 border-white shadow"></div>
+          <div class="md:w-1/2 md:pl-12 hidden md:block"></div>
+        </div>
+
+        <!-- 1991년 -->
+        <div class="relative flex flex-col md:flex-row items-start md:items-center">
+          <div class="md:w-1/2 md:pr-12 hidden md:block"></div>
+          <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-brand-navy border-4 border-white shadow"></div>
+          <div class="md:w-1/2 md:pl-12 pl-16">
+            <span class="text-brand-navy font-bold text-sm">1991년</span>
+            <h4 class="text-base font-bold text-slate-900 mt-1">(주)토방건설 설립</h4>
+          </div>
+        </div>
+
+        <!-- 2014년 -->
+        <div class="relative flex flex-col md:flex-row items-start md:items-center">
+          <div class="md:w-1/2 md:pr-12 md:text-right pl-16 md:pl-0">
+            <span class="text-slate-700 font-bold text-sm">2014년</span>
+            <h4 class="text-base font-bold text-slate-900 mt-1">전문건설 면허 취득</h4>
+            <p class="text-xs text-slate-500 mt-1">비계.구조물해체공사업</p>
+          </div>
+          <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-slate-400 border-4 border-white shadow"></div>
+          <div class="md:w-1/2 md:pl-12 hidden md:block"></div>
+        </div>
+
+        <!-- 2019년 -->
+        <div class="relative flex flex-col md:flex-row items-start md:items-center">
+          <div class="md:w-1/2 md:pr-12 hidden md:block"></div>
+          <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-slate-400 border-4 border-white shadow"></div>
+          <div class="md:w-1/2 md:pl-12 pl-16">
+            <span class="text-slate-700 font-bold text-sm">2019년</span>
+            <h4 class="text-base font-bold text-slate-900 mt-1">전문건설 면허 취득</h4>
+            <p class="text-xs text-slate-500 mt-1">습식방수공사업</p>
+          </div>
+        </div>
+
+        <!-- 2020년 -->
+        <div class="relative flex flex-col md:flex-row items-start md:items-center">
+          <div class="md:w-1/2 md:pr-12 md:text-right pl-16 md:pl-0">
+            <span class="text-brand-navy font-bold text-sm">2020년</span>
+            <h4 class="text-base font-bold text-slate-900 mt-1">지역법인 설립</h4>
+            <p class="text-xs text-slate-500 mt-1">대구지역 법인 토방건설(주)</p>
+          </div>
+          <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-brand-navy border-4 border-white shadow"></div>
+          <div class="md:w-1/2 md:pl-12 hidden md:block"></div>
+        </div>
+
+        <!-- 2025년 -->
+        <div class="relative flex flex-col md:flex-row items-start md:items-center">
+          <div class="md:w-1/2 md:pr-12 hidden md:block"></div>
+          <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-brand-teal border-4 border-white shadow"></div>
+          <div class="md:w-1/2 md:pl-12 pl-16">
+            <span class="text-brand-teal font-extrabold text-sm">2025년</span>
+            <h4 class="text-base font-bold text-slate-900 mt-1">ISO 45001 안전보건경영시스템 인증</h4>
+            <p class="text-xs text-slate-500 mt-1">ISO 14001 환경경영시스템인증</p>
+            <p class="text-xs text-slate-500 mt-0.5">ISO 9001 품질경영시스템 인증</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 조직도 -->
+  <section id="organization" class="py-20 bg-slate-50 border-t border-slate-200 scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <span class="text-brand-teal font-bold text-xs uppercase tracking-widest">Organization</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mt-2">
+          토방건설 조직도
+        </h2>
+      </div>
+
+      <!-- Org Chart Diagram Card -->
+      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-4 sm:p-8 overflow-x-auto">
+        <div class="min-w-[920px]">
+          <svg viewBox="0 0 1120 848" class="w-full h-auto block select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="토방건설 조직도" style="font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;">
+            <defs>
+              <filter id="orgShadow" x="-10%" y="-10%" width="120%" height="125%">
+                <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.07"></feDropShadow>
+              </filter>
+              <linearGradient id="ceoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0F172A"></stop>
+                <stop offset="100%" stop-color="#1E293B"></stop>
+              </linearGradient>
+              <linearGradient id="hqGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0D9488"></stop>
+                <stop offset="100%" stop-color="#0F766E"></stop>
+              </linearGradient>
+              <linearGradient id="csoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F59E0B"></stop>
+                <stop offset="100%" stop-color="#D97706"></stop>
+              </linearGradient>
+            </defs>
+
+            <!-- ==================== CONNECTOR LINES ==================== -->
+            <g stroke="#94A3B8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <!-- 대표이사 -> 본사 -->
+              <line x1="560" y1="78" x2="560" y2="118"></line>
+              <!-- 대표이사 -> CSO -->
+              <polyline points="560,98 910,98 910,118"></polyline>
+              <!-- 본사 -> 관리 & 공사·공무 -->
+              <line x1="560" y1="162" x2="560" y2="204"></line>
+              <polyline points="560,184 210,184 210,204"></polyline>
+              <!-- CSO -> 안전보건 -->
+              <line x1="910" y1="162" x2="910" y2="204" stroke="#D97706"></line>
+              <!-- 본사 -> 현장 -->
+              <line x1="560" y1="354" x2="560" y2="394"></line>
+              <!-- 현장 -> 현장 A~E -->
+              <line x1="560" y1="438" x2="560" y2="460"></line>
+              <line x1="124" y1="460" x2="996" y2="460"></line>
+              <line x1="124" y1="460" x2="124" y2="480"></line>
+              <line x1="342" y1="460" x2="342" y2="480"></line>
+              <line x1="560" y1="460" x2="560" y2="480"></line>
+              <line x1="778" y1="460" x2="778" y2="480"></line>
+              <line x1="996" y1="460" x2="996" y2="480"></line>
+            </g>
+
+            <!-- ==================== LEVEL 1: 대표이사 ==================== -->
+            <g filter="url(#orgShadow)">
+              <rect x="450" y="24" width="220" height="54" rx="14" fill="url(#ceoGrad)" stroke="#334155" stroke-width="1.5"></rect>
+              <text x="560" y="58" text-anchor="middle" fill="#FFFFFF" font-size="19" font-weight="800" letter-spacing="3">대표이사</text>
+            </g>
+
+            <!-- ==================== LEVEL 2: 본사 & CSO ==================== -->
+            <g filter="url(#orgShadow)">
+              <!-- 본사 -->
+              <rect x="475" y="118" width="170" height="44" rx="12" fill="url(#hqGrad)"></rect>
+              <text x="560" y="146" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" letter-spacing="6">본사</text>
+
+              <!-- CSO -->
+              <rect x="835" y="118" width="150" height="44" rx="12" fill="url(#csoGrad)"></rect>
+              <text x="910" y="146" text-anchor="middle" fill="#0F172A" font-size="16" font-weight="900" letter-spacing="1.5">CSO</text>
+            </g>
+
+            <!-- ==================== LEVEL 3: 본사 3개 부문 ==================== -->
+            <!-- 1. 관리 -->
+            <g filter="url(#orgShadow)">
+              <rect x="85" y="204" width="250" height="150" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>
+              <path d="M99 204 H321 A14 14 0 0 1 335 218 V244 H85 V218 A14 14 0 0 1 99 204 Z" fill="#1E293B"></path>
+              <text x="210" y="230" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" letter-spacing="4">관리</text>
+              <text x="210" y="272" text-anchor="middle" fill="#1E293B" font-size="14" font-weight="700">관리팀장</text>
+              <line x1="115" y1="286" x2="305" y2="286" stroke="#F1F5F9" stroke-width="1.5"></line>
+              <text x="210" y="306" text-anchor="middle" fill="#1E293B" font-size="14" font-weight="700">환경·품질팀장</text>
+              <line x1="115" y1="320" x2="305" y2="320" stroke="#F1F5F9" stroke-width="1.5"></line>
+              <text x="210" y="340" text-anchor="middle" fill="#334155" font-size="14" font-weight="600">관리대리</text>
+            </g>
+
+            <!-- 2. 공사·공무 -->
+            <g filter="url(#orgShadow)">
+              <rect x="435" y="204" width="250" height="150" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>
+              <path d="M449 204 H671 A14 14 0 0 1 685 218 V244 H435 V218 A14 14 0 0 1 449 204 Z" fill="#1E293B"></path>
+              <text x="560" y="230" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" letter-spacing="1.5">공사·공무</text>
+              <text x="560" y="272" text-anchor="middle" fill="#1E293B" font-size="14" font-weight="700">전무이사</text>
+              <line x1="465" y1="286" x2="655" y2="286" stroke="#F1F5F9" stroke-width="1.5"></line>
+              <text x="560" y="306" text-anchor="middle" fill="#1E293B" font-size="14" font-weight="700">상무이사</text>
+              <line x1="465" y1="320" x2="655" y2="320" stroke="#F1F5F9" stroke-width="1.5"></line>
+              <text x="560" y="340" text-anchor="middle" fill="#334155" font-size="14" font-weight="600">공사부장</text>
+            </g>
+
+            <!-- 3. 안전보건 -->
+            <g filter="url(#orgShadow)">
+              <rect x="785" y="204" width="250" height="150" rx="14" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.8"></rect>
+              <path d="M799 204 H1021 A14 14 0 0 1 1035 218 V244 H785 V218 A14 14 0 0 1 799 204 Z" fill="#B45309"></path>
+              <text x="910" y="230" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" letter-spacing="2">안전보건</text>
+              <text x="910" y="285" text-anchor="middle" fill="#1E293B" font-size="14" font-weight="700">안전팀장</text>
+              <line x1="815" y1="302" x2="1005" y2="302" stroke="#FEF3C7" stroke-width="1.5"></line>
+              <text x="910" y="328" text-anchor="middle" fill="#334155" font-size="14" font-weight="600">안전담당</text>
+            </g>
+
+            <!-- ==================== LEVEL 4: 현장 ==================== -->
+            <g filter="url(#orgShadow)">
+              <rect x="475" y="394" width="170" height="44" rx="12" fill="url(#ceoGrad)"></rect>
+              <text x="560" y="422" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" letter-spacing="6">현장</text>
+            </g>
+
+            <!-- ==================== LEVEL 5: 현장 A ~ E ==================== -->
+            <!-- 현장 A -->
+            <g filter="url(#orgShadow)">
+              <rect x="24" y="480" width="200" height="346" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>
+              <path d="M38 480 H210 A14 14 0 0 1 224 494 V516 H24 V494 A14 14 0 0 1 38 480 Z" fill="url(#hqGrad)"></path>
+              <text x="124" y="503" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">현장 A</text>
+              <rect x="25" y="516" width="198" height="30" fill="#F1F5F9"></rect>
+              <text x="124" y="535" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="800">현장소장(총괄책임자)</text>
+              <line x1="25" y1="546" x2="223" y2="546" stroke="#E2E8F0" stroke-width="1"></line>
+              <text x="124" y="566" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">공사팀</text>
+              <rect x="32" y="574" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="124" y="590" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">공무팀</text>
+              <text x="124" y="614" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">안전팀</text>
+              <rect x="32" y="622" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="124" y="638" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">직영팀</text>
+              <text x="124" y="662" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">형틀팀</text>
+              <rect x="32" y="670" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="124" y="686" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">철근팀</text>
+              <text x="124" y="710" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">콘크리트팀</text>
+              <rect x="32" y="718" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="124" y="734" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">해체·정리팀</text>
+              <text x="124" y="758" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">시스템팀</text>
+              <rect x="32" y="766" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="124" y="782" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">할석·미장팀</text>
+              <text x="124" y="806" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">견출팀</text>
+            </g>
+
+            <!-- 현장 B -->
+            <g filter="url(#orgShadow)">
+              <rect x="242" y="480" width="200" height="346" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>
+              <path d="M256 480 H428 A14 14 0 0 1 442 494 V516 H242 V494 A14 14 0 0 1 256 480 Z" fill="url(#hqGrad)"></path>
+              <text x="342" y="503" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">현장 B</text>
+              <rect x="243" y="516" width="198" height="30" fill="#F1F5F9"></rect>
+              <text x="342" y="535" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="800">현장소장(총괄책임자)</text>
+              <line x1="243" y1="546" x2="441" y2="546" stroke="#E2E8F0" stroke-width="1"></line>
+              <text x="342" y="566" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">공사팀</text>
+              <rect x="250" y="574" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="342" y="590" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">공무팀</text>
+              <text x="342" y="614" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">안전팀</text>
+              <rect x="250" y="622" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="342" y="638" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">직영팀</text>
+              <text x="342" y="662" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">형틀팀</text>
+              <rect x="250" y="670" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="342" y="686" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">철근팀</text>
+              <text x="342" y="710" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">콘크리트팀</text>
+              <rect x="250" y="718" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="342" y="734" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">해체·정리팀</text>
+              <text x="342" y="758" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">시스템팀</text>
+              <rect x="250" y="766" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="342" y="782" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">할석·미장팀</text>
+              <text x="342" y="806" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">견출팀</text>
+            </g>
+
+            <!-- 현장 C -->
+            <g filter="url(#orgShadow)">
+              <rect x="460" y="480" width="200" height="346" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>
+              <path d="M474 480 H646 A14 14 0 0 1 660 494 V516 H460 V494 A14 14 0 0 1 474 480 Z" fill="url(#hqGrad)"></path>
+              <text x="560" y="503" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">현장 C</text>
+              <rect x="461" y="516" width="198" height="30" fill="#F1F5F9"></rect>
+              <text x="560" y="535" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="800">현장소장(총괄책임자)</text>
+              <line x1="461" y1="546" x2="659" y2="546" stroke="#E2E8F0" stroke-width="1"></line>
+              <text x="560" y="566" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">공사팀</text>
+              <rect x="468" y="574" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="560" y="590" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">공무팀</text>
+              <text x="560" y="614" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">안전팀</text>
+              <rect x="468" y="622" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="560" y="638" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">직영팀</text>
+              <text x="560" y="662" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">형틀팀</text>
+              <rect x="468" y="670" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="560" y="686" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">철근팀</text>
+              <text x="560" y="710" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">콘크리트팀</text>
+              <rect x="468" y="718" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="560" y="734" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">해체·정리팀</text>
+              <text x="560" y="758" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">시스템팀</text>
+              <rect x="468" y="766" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="560" y="782" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">할석·미장팀</text>
+              <text x="560" y="806" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">견출팀</text>
+            </g>
+
+            <!-- 현장 D -->
+            <g filter="url(#orgShadow)">
+              <rect x="678" y="480" width="200" height="346" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>
+              <path d="M692 480 H864 A14 14 0 0 1 878 494 V516 H678 V494 A14 14 0 0 1 692 480 Z" fill="url(#hqGrad)"></path>
+              <text x="778" y="503" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">현장 D</text>
+              <rect x="679" y="516" width="198" height="30" fill="#F1F5F9"></rect>
+              <text x="778" y="535" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="800">현장소장(총괄책임자)</text>
+              <line x1="679" y1="546" x2="877" y2="546" stroke="#E2E8F0" stroke-width="1"></line>
+              <text x="778" y="566" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">공사팀</text>
+              <rect x="686" y="574" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="778" y="590" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">공무팀</text>
+              <text x="778" y="614" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">안전팀</text>
+              <rect x="686" y="622" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="778" y="638" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">직영팀</text>
+              <text x="778" y="662" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">형틀팀</text>
+              <rect x="686" y="670" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="778" y="686" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">철근팀</text>
+              <text x="778" y="710" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">콘크리트팀</text>
+              <rect x="686" y="718" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="778" y="734" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">해체·정리팀</text>
+              <text x="778" y="758" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">시스템팀</text>
+              <rect x="686" y="766" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="778" y="782" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">할석·미장팀</text>
+              <text x="778" y="806" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">견출팀</text>
+            </g>
+
+            <!-- 현장 E -->
+            <g filter="url(#orgShadow)">
+              <rect x="896" y="480" width="200" height="346" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>
+              <path d="M910 480 H1082 A14 14 0 0 1 1096 494 V516 H896 V494 A14 14 0 0 1 910 480 Z" fill="url(#hqGrad)"></path>
+              <text x="996" y="503" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">현장 E</text>
+              <rect x="897" y="516" width="198" height="30" fill="#F1F5F9"></rect>
+              <text x="996" y="535" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="800">현장소장(총괄책임자)</text>
+              <line x1="897" y1="546" x2="1095" y2="546" stroke="#E2E8F0" stroke-width="1"></line>
+              <text x="996" y="566" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">공사팀</text>
+              <rect x="904" y="574" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="996" y="590" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">공무팀</text>
+              <text x="996" y="614" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">안전팀</text>
+              <rect x="904" y="622" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="996" y="638" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">직영팀</text>
+              <text x="996" y="662" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">형틀팀</text>
+              <rect x="904" y="670" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="996" y="686" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">철근팀</text>
+              <text x="996" y="710" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">콘크리트팀</text>
+              <rect x="904" y="718" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="996" y="734" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">해체·정리팀</text>
+              <text x="996" y="758" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">시스템팀</text>
+              <rect x="904" y="766" width="184" height="24" rx="5" fill="#F8FAFC"></rect>
+              <text x="996" y="782" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">할석·미장팀</text>
+              <text x="996" y="806" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">견출팀</text>
+            </g>
+
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 찾아오시는 길 -->
+  <section id="location" class="py-20 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center max-w-xl mx-auto mb-16">
+        <span class="text-brand-teal font-bold text-xs uppercase tracking-widest">Location</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mt-2 mb-4">
+          본사 오시는 길
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Attached Map Visual (수서역 3번 출구 & 현대벤쳐빌 약도) -->
+        <div class="lg:col-span-7 bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-xl flex flex-col justify-between">
+          
+          <!-- Map Image with Pin Marker -->
+          <div class="relative overflow-hidden bg-slate-100 group">
+            <img src="assets/images/map.jpg" alt="토방건설 본사 찾아오시는 길 약도" class="w-full h-[380px] sm:h-[430px] object-contain bg-slate-50 p-2 group-hover:scale-[1.02] transition-transform duration-300">
+            
+            <!-- Pin Badge on Hyundai Ventureville -->
+            <div class="absolute top-4 left-4 bg-brand-navy/95 backdrop-blur-md text-white px-4 py-2.5 rounded-2xl shadow-xl border border-white/20 flex items-center space-x-2.5">
+              <img src="assets/images/logo.jpg" alt="토방 로고" class="w-6 h-6 object-contain rounded bg-white p-0.5">
+              <div>
+                <span class="font-extrabold text-xs block text-white">토방건설 본사 (1915호)</span>
+                <span class="text-[10px] text-amber-300 block">수서역 3번 출구 지하 직결</span>
+              </div>
+            </div>
+
+            <!-- Zoom Button -->
+            <div class="absolute bottom-4 right-4 flex space-x-2">
+              <a href="assets/images/map.jpg" target="_blank" class="px-3.5 py-2 bg-white/95 hover:bg-white text-slate-800 rounded-xl text-xs font-bold shadow-md transition flex items-center backdrop-blur-xs">
+                <i data-lucide="zoom-in" class="w-3.5 h-3.5 mr-1.5 text-slate-600"></i> 약도 원본보기
+              </a>
+            </div>
+          </div>
+
+          <!-- Bottom Navigation Link Bar -->
+          <div class="p-6 bg-slate-50 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-xs text-slate-600 text-center sm:text-left">
+              <strong class="text-slate-900 block font-semibold mb-0.5">서울시 강남구 밤고개로1길10 수서현대벤쳐빌 1915호</strong>
+              <span class="text-[11px] text-slate-500">지하철 3호선 · 수인분당선 · GTX-A 수서역 3번 출구 지하 연결통로</span>
+            </div>
+            <div class="flex space-x-2 flex-shrink-0">
+              <a href="https://map.naver.com/v5/search/%EC%84%9C%EC%9A%B8%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EB%B0%A4%EA%B3%A0%EA%B0%9C%EB%A1%9C1%EA%B8%B810%20%EC%88%98%EC%84%9C%ED%98%84%EB%8C%80%EB%B2%A4%EC%B3%90%EB%B9%8C" target="_blank" class="px-3.5 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700 transition shadow-sm flex items-center">
+                <i data-lucide="map" class="w-3.5 h-3.5 mr-1"></i> 네이버지도
+              </a>
+              <a href="https://map.kakao.com/link/search/수서현대벤쳐빌" target="_blank" class="px-3.5 py-2 bg-yellow-400 text-slate-900 rounded-xl text-xs font-bold hover:bg-yellow-500 transition shadow-sm flex items-center">
+                <i data-lucide="navigation" class="w-3.5 h-3.5 mr-1"></i> 카카오맵
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Contact Info Card -->
+        <div class="lg:col-span-5 bg-white p-8 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900 mb-6 pb-4 border-b border-slate-100 flex items-center justify-between">
+              교통 및 본사 안내
+              <span class="text-xs font-normal text-slate-400">Headquarters Info</span>
+            </h3>
+            
+            <div class="space-y-4 text-xs sm:text-sm">
+              <div class="flex items-start space-x-3.5">
+                <i data-lucide="map-pin" class="w-5 h-5 text-brand-teal flex-shrink-0 mt-0.5"></i>
+                <div>
+                  <strong class="text-slate-900 block font-semibold">주소</strong>
+                  <span class="text-slate-600">서울시 강남구 밤고개로1길10 수서현대벤쳐빌 1915호</span>
+                  <span class="block text-xs text-slate-400 mt-0.5">(수서동 713 수서현대벤쳐빌)</span>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-3.5">
+                <i data-lucide="user-check" class="w-5 h-5 text-brand-teal flex-shrink-0 mt-0.5"></i>
+                <div>
+                  <strong class="text-slate-900 block font-semibold">대표자 / 사업자등록번호</strong>
+                  <span class="text-slate-600">대표자: 조병상, 조병구</span>
+                  <span class="block text-xs text-slate-500 mt-0.5">사업자등록번호: 214-81-248995</span>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-3.5">
+                <i data-lucide="phone-call" class="w-5 h-5 text-brand-teal flex-shrink-0 mt-0.5"></i>
+                <div>
+                  <strong class="text-slate-900 block font-semibold">전화 / 팩스 / 이메일</strong>
+                  <span class="text-slate-600 block">전화번호: <strong>02-3411-7001~2</strong></span>
+                  <span class="text-slate-600 block">팩스번호: 02-3411-7010</span>
+                  <span class="text-slate-600 block">이메일: <a href="mailto:tobang7001@naver.com" class="text-brand-teal hover:underline font-medium">tobang7001@naver.com</a></span>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-3.5">
+                <i data-lucide="train" class="w-5 h-5 text-brand-teal flex-shrink-0 mt-0.5"></i>
+                <div>
+                  <strong class="text-slate-900 block font-semibold">지하철 / SRT 이용 시</strong>
+                  <span class="text-slate-600 block">3호선 · 수인분당선 · GTX-A 수서역 <strong>3번 출구 지하 직결</strong></span>
+                  <span class="text-slate-500 text-xs block mt-0.5">SRT 수서역 환승통로 도보 3분</span>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-3.5">
+                <i data-lucide="car" class="w-5 h-5 text-brand-teal flex-shrink-0 mt-0.5"></i>
+                <div>
+                  <strong class="text-slate-900 block font-semibold">주차 안내</strong>
+                  <span class="text-slate-600 font-medium">수서현대벤쳐빌 지하 3~8층 (방문객 1시간 무료주차권)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-slate-100">
+            <a href="resources.html#contact" class="w-full py-3.5 bg-brand-navy hover:bg-brand-navy-light text-white rounded-xl text-center font-bold text-xs block transition shadow-md">
+              견적 및 방문 상담 문의하기
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-navy-dark text-slate-400 text-xs border-t border-white/10 py-12">
+    <div class="max-w-7xl mx-auto px-6 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div>
+        <p class="text-white font-bold text-sm mb-1">(주)토방건설</p>
+        <p>본사: 서울시 강남구 밤고개로1길10 수서현대벤쳐빌 1915호 | 대표자: 조병상, 조병구 | 사업자등록번호: 214-81-248995</p>
+        <p class="text-slate-500 text-[11px] mt-1">Tel: 02-3411-7001~2 | Fax: 02-3411-7010 | 이메일: tobang7001@naver.com</p>
+      </div>
+      <p class="text-[11px] text-slate-500 whitespace-nowrap">© 2026 TOBANG CONSTRUCTION CO., LTD. ALL RIGHTS RESERVED.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/site-edits.js"></script>
+  <script src="assets/js/editor.js"></script>
+  <script src="assets/js/main.js"></script>
+
+
+</body></html>
