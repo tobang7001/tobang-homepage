@@ -1,4 +1,77 @@
 // (주)토방건설 공식 웹사이트 통합 스크립트
+
+// =========================================================================
+// 0. 세컨 Gmail(Google Apps Script) 자동 메일 발송 설정
+//    - google-apps-script-mail.gs 를 세컨 Gmail에 웹 앱으로 배포한 뒤,
+//      생성된 URL(https://script.google.com/macros/s/.../exec)을 아래 따옴표 안에 넣으세요.
+//    - 비워두면 기존처럼 기본 메일 프로그램(mailto:) 열기 방식으로 동작합니다.
+// =========================================================================
+const GAS_MAIL_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbzRi3n3tFRYNt0qMyhwJHw71mAwyOBM2eq_g6vXnf4y2_8I5c87ce9__C0a_l--PoNS0w/exec";
+const TOBANG_MAIL_MAX_FILE_BYTES = 15 * 1024 * 1024;
+
+function readFileAsBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = String(reader.result || "");
+      const idx = result.indexOf(",");
+      resolve({
+        name: file.name,
+        mimeType: file.type || "application/octet-stream",
+        base64: idx >= 0 ? result.slice(idx + 1) : result
+      });
+    };
+    reader.onerror = () => reject(new Error("첨부파일을 읽지 못했습니다."));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function sendViaSecondGmail(payload) {
+  const endpoint = (GAS_MAIL_ENDPOINT_URL || "").trim();
+  if (!endpoint) return { mode: "mailto", ok: false };
+
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      redirect: "follow"
+    });
+    if (!res.ok) {
+      return { mode: "gas", ok: false, error: `HTTP ${res.status}` };
+    }
+    const text = await res.text();
+    try {
+      const parsed = JSON.parse(text);
+      if (parsed && parsed.ok === false) {
+        return { mode: "gas", ok: false, error: parsed.error || "SEND_FAILED" };
+      }
+    } catch (_) { /* JSON이 아닌 정상 응답도 성공 처리 */ }
+    return { mode: "gas", ok: true };
+  } catch (err) {
+    return { mode: "gas", ok: false, error: err && err.message ? err.message : "NETWORK_ERROR" };
+  }
+}
+
+async function withSubmittingButton(btn, label, fn) {
+  const prevHtml = btn ? btn.innerHTML : "";
+  if (btn) {
+    btn.disabled = true;
+    btn.classList.add("opacity-70", "cursor-wait");
+    btn.textContent = label;
+  }
+  try {
+    return await fn();
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.classList.remove("opacity-70", "cursor-wait");
+      btn.innerHTML = prevHtml;
+      if (window.lucide) window.lucide.createIcons();
+    }
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Lucide Icons 초기화
   if (window.lucide) {
@@ -143,6 +216,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // =========================================================================
   injectWeatherModal();
   bindWeatherTriggers();
+  fetchLiveWeather(false);
 
   // =========================================================================
   // 9. 현재 진행중인 현장 상세 모달
@@ -229,6 +303,9 @@ const ACTIVE_SITES_DATA = [
     name: "검단라프레체자이1BL현장",
     type: "아파트",
     region: "인천 검단 (서구 검단신도시)",
+    lat: 37.595,
+    lon: 126.712,
+    safeWorkLabel: "안전 (야외 마감작업 적합)",
     contractor: "GS건설",
     progressRate: 95,
     progressStage: "마감공정",
@@ -251,6 +328,9 @@ const ACTIVE_SITES_DATA = [
     name: "송도자이풍경채그라노블5BL현장",
     type: "아파트",
     region: "인천 송도 (연수구 송도동)",
+    lat: 37.386,
+    lon: 126.640,
+    safeWorkLabel: "안전 (타설 및 시스템비계 적합)",
     contractor: "GS건설",
     progressRate: 90,
     progressStage: "지상 기준층 공정",
@@ -273,6 +353,9 @@ const ACTIVE_SITES_DATA = [
     name: "양산자이파크팰리체현장",
     type: "아파트",
     region: "경남 양산시",
+    lat: 35.388,
+    lon: 129.152,
+    safeWorkLabel: "안전 (지하 골조 타설 최적)",
     contractor: "GS건설",
     progressRate: 30,
     progressStage: "지하층 공정",
@@ -295,6 +378,9 @@ const ACTIVE_SITES_DATA = [
     name: "북오산자이리버블시티2공구현장",
     type: "아파트",
     region: "경기 오산시",
+    lat: 37.185,
+    lon: 127.053,
+    safeWorkLabel: "안전 (토공 및 기초작업 적합)",
     contractor: "GS건설",
     progressRate: 10,
     progressStage: "지하층 공정",
@@ -317,6 +403,9 @@ const ACTIVE_SITES_DATA = [
     name: "북오산자이드포레1공구현장",
     type: "아파트",
     region: "경기도 오산시",
+    lat: 37.186,
+    lon: 127.055,
+    safeWorkLabel: "안전 (사전 엔지니어링 단계)",
     contractor: "GS건설",
     progressRate: 0,
     progressStage: "Pre-con 진행중",
@@ -573,7 +662,7 @@ function injectRequestProfileModal() {
   // Form Submit Handler
   const form = document.getElementById("profile-request-form");
   if (form) {
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
       const company = document.getElementById("req-company").value.trim();
@@ -599,6 +688,11 @@ function injectRequestProfileModal() {
         `※ 본 메일은 (주)토방건설 공식 웹사이트(tobang.co.kr) 지명원 신청 창구를 통해 자동 접수된 신청 내역입니다.`;
 
       const mailtoUrl = `mailto:tobang7001@naver.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+      const submitBtn = document.getElementById("submit-request-btn");
+
+      const sendRes = await withSubmittingButton(submitBtn, "지명원 신청 메일 발송 중...", () =>
+        sendViaSecondGmail({ formType: "지명원 신청", subject: mailSubject, body: mailBody, replyTo: email })
+      );
 
       // Save submission to localStorage
       try {
@@ -620,15 +714,21 @@ function injectRequestProfileModal() {
       document.getElementById("request-form-container").classList.add("hidden");
       document.getElementById("request-success-container").classList.remove("hidden");
 
-      // Attempt mailto trigger
-      const tempLink = document.createElement("a");
-      tempLink.href = mailtoUrl;
-      tempLink.style.display = "none";
-      document.body.appendChild(tempLink);
-      tempLink.click();
-      setTimeout(() => tempLink.remove(), 200);
-
-      showToast("신청이 담당자에게 접수 되었습니다 (tobang7001@naver.com)");
+      if (sendRes.mode === "gas" && sendRes.ok) {
+        showToast("지명원 신청이 tobang7001@naver.com 으로 자동 발송되었습니다.");
+      } else {
+        if (sendRes.mode === "gas" && !sendRes.ok) {
+          showToast("자동 발송 연결에 실패해 메일 프로그램으로 연결합니다.");
+        } else {
+          showToast("신청이 담당자에게 접수 되었습니다 (tobang7001@naver.com)");
+        }
+        const tempLink = document.createElement("a");
+        tempLink.href = mailtoUrl;
+        tempLink.style.display = "none";
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        setTimeout(() => tempLink.remove(), 200);
+      }
     });
   }
 }
@@ -649,57 +749,347 @@ function bindRequestProfileTriggers() {
 }
 
 // =========================================================================
-// 2. 기상청 연계 실시간 날씨 모달 (현재 진행중인 현장별 날씨)
+// 2. 기상청 연계 실시간 날씨 모달 (현재 진행중인 현장별 실시간 기상)
 // =========================================================================
-function injectWeatherModal() {
-  if (document.getElementById("weather-modal")) return;
+const LIVE_WEATHER_CACHE_KEY = "tobang_live_weather_v1";
+const LIVE_WEATHER_TTL_MS = 10 * 60 * 1000; // 10분 캐시
+let lastWeatherUpdatedAt = 0;
+let lastWeatherObservedLabel = "기준: 실시간 관측 확인중...";
+let currentActiveSiteId = null;
 
-  const sitesWeatherCards = ACTIVE_SITES_DATA.map(site => `
+function wmoToKoreanWeather(code) {
+  const c = Number(code);
+  if (c === 0) return { status: "맑음", icon: "sun", iconBoxClass: "bg-amber-50 text-brand-amber", isPrecip: false, isSevere: false };
+  if (c === 1) return { status: "대체로 맑음", icon: "sun", iconBoxClass: "bg-amber-50 text-brand-amber", isPrecip: false, isSevere: false };
+  if (c === 2) return { status: "구름조금", icon: "cloud-sun", iconBoxClass: "bg-amber-50 text-brand-amber", isPrecip: false, isSevere: false };
+  if (c === 3) return { status: "흐림", icon: "cloud", iconBoxClass: "bg-slate-100 text-slate-600", isPrecip: false, isSevere: false };
+  if (c === 45 || c === 48) return { status: "안개", icon: "cloud-fog", iconBoxClass: "bg-slate-100 text-slate-500", isPrecip: false, isSevere: false };
+  if ([51, 53, 55, 56, 57].includes(c)) return { status: "이슬비", icon: "cloud-drizzle", iconBoxClass: "bg-sky-50 text-sky-600", isPrecip: true, isSevere: false };
+  if ([61, 63, 80, 81].includes(c)) return { status: "비", icon: "cloud-rain", iconBoxClass: "bg-sky-50 text-sky-600", isPrecip: true, isSevere: false };
+  if ([65, 66, 67, 82].includes(c)) return { status: "강한 비", icon: "cloud-rain", iconBoxClass: "bg-blue-50 text-blue-700", isPrecip: true, isSevere: true };
+  if ([71, 73, 77, 85].includes(c)) return { status: "눈", icon: "cloud-snow", iconBoxClass: "bg-sky-50 text-sky-500", isPrecip: true, isSevere: false };
+  if (c === 75 || c === 86) return { status: "강한 눈", icon: "cloud-snow", iconBoxClass: "bg-blue-50 text-blue-600", isPrecip: true, isSevere: true };
+  if ([95, 96, 99].includes(c)) return { status: "뇌우", icon: "cloud-lightning", iconBoxClass: "bg-amber-100 text-amber-700", isPrecip: true, isSevere: true };
+  return { status: "구름조금", icon: "cloud-sun", iconBoxClass: "bg-amber-50 text-brand-amber", isPrecip: false, isSevere: false };
+}
+
+function degToKoreanWindDir(deg) {
+  const dirs = ["북풍", "북동풍", "동풍", "남동풍", "남풍", "남서풍", "서풍", "북서풍"];
+  const n = Number(deg);
+  if (!Number.isFinite(n)) return "풍향 관측중";
+  const idx = Math.round((((n % 360) + 360) % 360) / 45) % 8;
+  return dirs[idx];
+}
+
+function evaluateSiteSafety(site, windMs, tempC, weatherInfo) {
+  if (Number.isFinite(windMs) && windMs >= 15) {
+    return {
+      level: "danger",
+      label: "작업중단 (강풍 15m/s↑)",
+      icon: "alert-triangle",
+      badgeClass: "text-rose-700 bg-rose-50 border-rose-200",
+      dotClass: "bg-rose-500"
+    };
+  }
+  if (Number.isFinite(windMs) && windMs >= 10) {
+    return {
+      level: "warn",
+      label: "주의 (타워크레인 중지 기준)",
+      icon: "wind",
+      badgeClass: "text-amber-700 bg-amber-50 border-amber-200",
+      dotClass: "bg-amber-500"
+    };
+  }
+  if (weatherInfo.isSevere) {
+    return {
+      level: "warn",
+      label: "주의 (악천후·야외작업 점검)",
+      icon: "alert-triangle",
+      badgeClass: "text-amber-700 bg-amber-50 border-amber-200",
+      dotClass: "bg-amber-500"
+    };
+  }
+  if (weatherInfo.isPrecip) {
+    return {
+      level: "warn",
+      label: "주의 (강수·타설 및 고소작업 점검)",
+      icon: "cloud-rain",
+      badgeClass: "text-amber-700 bg-amber-50 border-amber-200",
+      dotClass: "bg-amber-500"
+    };
+  }
+  if (Number.isFinite(tempC) && tempC <= -5) {
+    return {
+      level: "warn",
+      label: "주의 (한파·콘크리트 보온양생)",
+      icon: "thermometer-snowflake",
+      badgeClass: "text-sky-700 bg-sky-50 border-sky-200",
+      dotClass: "bg-sky-500"
+    };
+  }
+  if (Number.isFinite(tempC) && tempC >= 33) {
+    return {
+      level: "warn",
+      label: "주의 (폭염·온열질환 예방조치)",
+      icon: "sun",
+      badgeClass: "text-amber-700 bg-amber-50 border-amber-200",
+      dotClass: "bg-amber-500"
+    };
+  }
+  return {
+    level: "safe",
+    label: site.safeWorkLabel || "안전 (야외·골조작업 적합)",
+    icon: "shield-check",
+    badgeClass: "text-emerald-700 bg-emerald-50 border-emerald-200",
+    dotClass: "bg-emerald-500"
+  };
+}
+
+function formatKstWeatherTime(isoTime) {
+  if (typeof isoTime === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(isoTime)) {
+    const [datePart, timePart] = isoTime.split("T");
+    return `${datePart.replace(/-/g, ".")} ${timePart.slice(0, 5)}`;
+  }
+  const now = new Date();
+  const fmt = new Intl.DateTimeFormat("ko-KR", {
+    timeZone: "Asia/Seoul",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false
+  });
+  const parts = {};
+  fmt.formatToParts(now).forEach(p => { parts[p.type] = p.value; });
+  return `${parts.year}.${parts.month}.${parts.day} ${parts.hour}:${parts.minute}`;
+}
+
+function buildWeatherCardsMarkup() {
+  return ACTIVE_SITES_DATA.map(site => {
+    const w = site.weather;
+    const iconBoxClass = w.iconBoxClass || "bg-amber-50 text-brand-amber";
+    const badgeClass = w.safetyBadgeClass || "text-emerald-700 bg-emerald-50 border-emerald-200";
+    const dotClass = w.safetyDotClass || "bg-emerald-500";
+    const safetyIcon = w.safetyIcon || "shield-check";
+
+    return `
     <div class="p-5 bg-white rounded-2xl border border-slate-200 hover:border-brand-teal/50 transition-all shadow-xs group">
       <div class="flex items-start justify-between mb-3">
         <div>
           <div class="flex items-center space-x-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="w-2 h-2 rounded-full ${dotClass} animate-pulse"></span>
             <span class="text-xs font-bold text-brand-teal">${site.region}</span>
           </div>
           <h4 class="text-base font-bold text-slate-900 mt-1 group-hover:text-brand-navy transition">
             ${site.name}
           </h4>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-amber-50 text-brand-amber flex items-center justify-center shrink-0">
-          <i data-lucide="${site.weather.icon}" class="w-6 h-6"></i>
+        <div class="w-10 h-10 rounded-xl ${iconBoxClass} flex items-center justify-center shrink-0">
+          <i data-lucide="${w.icon}" class="w-6 h-6"></i>
         </div>
       </div>
 
       <div class="flex items-baseline space-x-2 mb-3">
-        <span class="text-2xl font-black text-slate-900">${site.weather.temp}</span>
-        <span class="text-xs font-semibold text-slate-600">${site.weather.status}</span>
-        <span class="text-[11px] text-slate-400 font-mono">(${site.weather.range})</span>
+        <span class="text-2xl font-black text-slate-900">${w.temp}</span>
+        <span class="text-xs font-semibold text-slate-600">${w.status}</span>
+        <span class="text-[11px] text-slate-400 font-mono">(${w.range})</span>
       </div>
 
       <div class="grid grid-cols-3 gap-2 py-2 px-3 bg-slate-50 rounded-xl text-[11px] text-slate-600 mb-3 font-mono">
         <div>
           <span class="text-slate-400 block text-[10px]">풍속</span>
-          <strong class="text-slate-800">${site.weather.wind}</strong>
+          <strong class="text-slate-800">${w.wind}</strong>
         </div>
         <div>
           <span class="text-slate-400 block text-[10px]">습도</span>
-          <strong class="text-slate-800">${site.weather.humidity}</strong>
+          <strong class="text-slate-800">${w.humidity}</strong>
         </div>
         <div>
           <span class="text-slate-400 block text-[10px]">강수확률</span>
-          <strong class="text-slate-800">${site.weather.rainProb}</strong>
+          <strong class="text-slate-800">${w.rainProb}</strong>
         </div>
       </div>
 
-      <div class="flex items-center justify-between text-xs pt-1 border-t border-slate-100">
-        <span class="text-[11px] text-slate-500">타워크레인/골조작업:</span>
-        <span class="inline-flex items-center text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-          <i data-lucide="shield-check" class="w-3 h-3 mr-1"></i> ${site.weather.safetyLevel}
+      <div class="flex items-center justify-between text-xs pt-1 border-t border-slate-100 gap-2">
+        <span class="text-[11px] text-slate-500 shrink-0">타워크레인/골조작업:</span>
+        <span class="inline-flex items-center text-[11px] font-bold ${badgeClass} px-2 py-0.5 rounded-full border">
+          <i data-lucide="${safetyIcon}" class="w-3 h-3 mr-1 shrink-0"></i> ${w.safetyLevel}
         </span>
       </div>
     </div>
-  `).join("");
+  `;
+  }).join("");
+}
+
+function renderWeatherUI() {
+  // 1) 날씨 모달 카드 그리드 및 헤더 상태 갱신
+  const grid = document.getElementById("weather-cards-grid");
+  if (grid) {
+    grid.innerHTML = buildWeatherCardsMarkup();
+  }
+
+  const updatedEl = document.getElementById("weather-updated-at");
+  if (updatedEl) {
+    updatedEl.textContent = lastWeatherObservedLabel;
+  }
+
+  const overallEl = document.getElementById("weather-overall-status");
+  if (overallEl) {
+    const dangerCount = ACTIVE_SITES_DATA.filter(s => s.weather.safetyState === "danger").length;
+    const warnCount = ACTIVE_SITES_DATA.filter(s => s.weather.safetyState === "warn").length;
+    if (dangerCount > 0) {
+      overallEl.textContent = `${dangerCount}개 현장 강풍 작업중단 기준 주의`;
+      overallEl.className = "text-rose-400 font-semibold";
+    } else if (warnCount > 0) {
+      overallEl.textContent = `${warnCount}개 현장 기상 안전점검 필요`;
+      overallEl.className = "text-amber-300 font-semibold";
+    } else {
+      overallEl.textContent = "전 현장 안전작업 가능 기준 충족";
+      overallEl.className = "text-emerald-400 font-semibold";
+    }
+  }
+
+  // 2) 메인 화면 상단 신뢰 지표 위젯(#btn-weather-widget) 갱신
+  const widget = document.getElementById("btn-weather-widget");
+  if (widget && ACTIVE_SITES_DATA.length > 0) {
+    const primary = ACTIVE_SITES_DATA[0].weather;
+    const tempSpan = widget.querySelector(".text-2xl span, .text-3xl span");
+    if (tempSpan) {
+      tempSpan.textContent = `${primary.status} ${primary.temp}`;
+    }
+    const iconBox = widget.querySelector(".w-13");
+    if (iconBox) {
+      iconBox.innerHTML = `<i data-lucide="${primary.icon}" class="w-7 h-7"></i>`;
+    }
+  }
+
+  // 3) 진행현장 상세 모달이 열려 있으면 날씨 요약도 함께 갱신
+  if (currentActiveSiteId) {
+    const activeSite = ACTIVE_SITES_DATA.find(s => s.id === currentActiveSiteId);
+    const summaryEl = document.getElementById("modal-weather-summary");
+    if (activeSite && summaryEl) {
+      summaryEl.textContent = `${activeSite.weather.status} ${activeSite.weather.temp} · 풍속 ${activeSite.weather.wind}`;
+    }
+    const detailIconWrap = document.getElementById("modal-weather-icon-wrap");
+    if (activeSite && detailIconWrap) {
+      detailIconWrap.innerHTML = `<i data-lucide="${activeSite.weather.icon}" class="w-5 h-5"></i>`;
+    }
+  }
+
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function applyLiveWeatherPayload(results, observedLabel) {
+  ACTIVE_SITES_DATA.forEach((site, idx) => {
+    const item = results[idx];
+    if (!item || !item.current) return;
+
+    const cur = item.current;
+    const daily = item.daily || {};
+    const tempC = Number(cur.temperature_2m);
+    const windMs = Number(cur.wind_speed_10m);
+    const windDeg = Number(cur.wind_direction_10m);
+    const humidity = Number(cur.relative_humidity_2m);
+    const minC = Array.isArray(daily.temperature_2m_min) ? Number(daily.temperature_2m_min[0]) : NaN;
+    const maxC = Array.isArray(daily.temperature_2m_max) ? Number(daily.temperature_2m_max[0]) : NaN;
+    const rainProb = Array.isArray(daily.precipitation_probability_max) ? Number(daily.precipitation_probability_max[0]) : NaN;
+
+    const weatherInfo = wmoToKoreanWeather(cur.weather_code);
+    const safety = evaluateSiteSafety(site, windMs, tempC, weatherInfo);
+
+    site.weather = {
+      status: weatherInfo.status,
+      icon: weatherInfo.icon,
+      iconBoxClass: weatherInfo.iconBoxClass,
+      temp: Number.isFinite(tempC) ? `${Math.round(tempC)}°C` : site.weather.temp,
+      range: (Number.isFinite(minC) && Number.isFinite(maxC))
+        ? `최저 ${Math.round(minC)}°C / 최고 ${Math.round(maxC)}°C`
+        : site.weather.range,
+      wind: Number.isFinite(windMs)
+        ? `${windMs.toFixed(1)} m/s (${degToKoreanWindDir(windDeg)})`
+        : site.weather.wind,
+      humidity: Number.isFinite(humidity) ? `${Math.round(humidity)}%` : site.weather.humidity,
+      rainProb: Number.isFinite(rainProb) ? `${Math.round(rainProb)}%` : site.weather.rainProb,
+      safetyLevel: safety.label,
+      safetyIcon: safety.icon,
+      safetyBadgeClass: safety.badgeClass,
+      safetyDotClass: safety.dotClass,
+      safetyState: safety.level
+    };
+  });
+
+  lastWeatherObservedLabel = observedLabel;
+  renderWeatherUI();
+}
+
+async function fetchLiveWeather(force = false) {
+  const now = Date.now();
+  if (!force && lastWeatherUpdatedAt && (now - lastWeatherUpdatedAt) < LIVE_WEATHER_TTL_MS) {
+    renderWeatherUI();
+    return;
+  }
+
+  // 10분 이내 세션 캐시 활용 (페이지 이동 시 즉시 반영)
+  if (!force) {
+    try {
+      const cachedRaw = sessionStorage.getItem(LIVE_WEATHER_CACHE_KEY);
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw);
+        if (cached && Array.isArray(cached.results) && cached.results.length === ACTIVE_SITES_DATA.length && (now - cached.updatedAt) < LIVE_WEATHER_TTL_MS) {
+          lastWeatherUpdatedAt = cached.updatedAt;
+          applyLiveWeatherPayload(cached.results, cached.observedLabel);
+          return;
+        }
+      }
+    } catch (_) { /* sessionStorage 불가 환경 무시 */ }
+  }
+
+  const refreshBtn = document.getElementById("btn-refresh-weather");
+  if (refreshBtn) {
+    refreshBtn.disabled = true;
+    refreshBtn.classList.add("opacity-60");
+  }
+
+  try {
+    const lats = ACTIVE_SITES_DATA.map(s => s.lat).join(",");
+    const lons = ACTIVE_SITES_DATA.map(s => s.lon).join(",");
+    const apiUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,precipitation&daily=temperature_2m_min,temperature_2m_max,precipitation_probability_max&wind_speed_unit=ms&timezone=Asia%2FSeoul&forecast_days=1`;
+
+    const res = await fetch(apiUrl, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const results = Array.isArray(data) ? data : [data];
+
+    const firstTime = results[0] && results[0].current ? results[0].current.time : null;
+    const observedLabel = `기준: ${formatKstWeatherTime(firstTime)} 실시간 관측`;
+
+    lastWeatherUpdatedAt = Date.now();
+    applyLiveWeatherPayload(results, observedLabel);
+
+    try {
+      sessionStorage.setItem(LIVE_WEATHER_CACHE_KEY, JSON.stringify({
+        updatedAt: lastWeatherUpdatedAt,
+        observedLabel,
+        results
+      }));
+    } catch (_) { /* 저장 실패 무시 */ }
+  } catch (err) {
+    console.warn("[토방건설 날씨] 실시간 기상 조회 실패:", err);
+    if (!lastWeatherUpdatedAt) {
+      lastWeatherObservedLabel = "기준: 실시간 관측 (네트워크 일시 지연)";
+      renderWeatherUI();
+    }
+  } finally {
+    if (refreshBtn) {
+      refreshBtn.disabled = false;
+      refreshBtn.classList.remove("opacity-60");
+    }
+  }
+}
+
+function injectWeatherModal() {
+  if (document.getElementById("weather-modal")) return;
 
   const modalHtml = `
     <div id="weather-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden flex items-center justify-center p-4 overflow-y-auto">
@@ -707,7 +1097,7 @@ function injectWeatherModal() {
         
         <!-- Header -->
         <div class="p-6 sm:p-8 bg-gradient-to-r from-slate-900 via-brand-navy to-slate-900 text-white relative">
-          <button type="button" id="close-weather-modal-btn" class="absolute top-6 right-6 p-2 text-white/70 hover:text-white rounded-full hover:bg-white/10 transition">
+          <button type="button" id="close-weather-modal-btn" class="absolute top-6 right-6 p-2 text-white/70 hover:text-white rounded-full hover:bg-white/10 transition" aria-label="날씨 창 닫기">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
           
@@ -720,20 +1110,24 @@ function injectWeatherModal() {
             현재 진행 현장 실시간 기상안전 정보
           </h3>
           <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-xl leading-relaxed">
-            건설현장 타워크레인 운행 및 야외 골조·비계 고소작업 안전기준(기상청 풍속·강수·온도 연계)을 실시간으로 확인하고 관리합니다.
+            건설현장 타워크레인 운행 및 야외 골조·비계 고소작업 안전기준(기상청 풍속·강수·온도 연계)을 실시간으로 <br>확인하고 관리합니다.
           </p>
 
-          <div class="mt-4 flex items-center space-x-4 text-[11px] text-slate-400">
-            <span>기준: 2026년 10월 말 현재 실시간 관측</span>
+          <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] text-slate-400">
+            <span id="weather-updated-at">${lastWeatherObservedLabel}</span>
             <span>•</span>
-            <span class="text-emerald-400 font-semibold">전 현장 안전작업 가능 기준 충족</span>
+            <span id="weather-overall-status" class="text-emerald-400 font-semibold">전 현장 안전작업 가능 기준 충족</span>
+            <button type="button" id="btn-refresh-weather" class="ml-auto inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold transition cursor-pointer">
+              <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+              <span>새로고침</span>
+            </button>
           </div>
         </div>
 
         <!-- Body -->
         <div class="p-6 sm:p-8 max-h-[65vh] overflow-y-auto space-y-4">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${sitesWeatherCards}
+          <div id="weather-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${buildWeatherCardsMarkup()}
           </div>
         </div>
 
@@ -743,7 +1137,7 @@ function injectWeatherModal() {
             <i data-lucide="info" class="w-4 h-4 text-brand-teal shrink-0"></i>
             <span>풍속 10m/s 이상 시 타워크레인 작업 중지, 풍속 15m/s 이상 시 작업 전면 중단 안전지침을 준수합니다.</span>
           </div>
-          <button type="button" id="close-weather-btn-bottom" class="px-5 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold hover:bg-slate-800 transition">
+          <button type="button" id="close-weather-btn-bottom" class="px-5 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold hover:bg-slate-800 transition shrink-0">
             닫기
           </button>
         </div>
@@ -758,15 +1152,27 @@ function injectWeatherModal() {
   const modal = document.getElementById("weather-modal");
   const closeBtn = document.getElementById("close-weather-modal-btn");
   const closeBtnBottom = document.getElementById("close-weather-btn-bottom");
+  const refreshBtn = document.getElementById("btn-refresh-weather");
 
   if (closeBtn) closeBtn.addEventListener("click", () => closeModal());
   if (closeBtnBottom) closeBtnBottom.addEventListener("click", () => closeModal());
+  if (refreshBtn) {
+    refreshBtn.addEventListener("click", () => {
+      fetchLiveWeather(true);
+    });
+  }
 
   if (modal) {
     modal.addEventListener("click", (e) => {
       if (e.target === modal) closeModal();
     });
   }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal && !modal.classList.contains("hidden")) {
+      closeModal();
+    }
+  });
 
   function closeModal() {
     if (modal) {
@@ -785,6 +1191,7 @@ function bindWeatherTriggers() {
       if (modal) {
         modal.classList.remove("hidden");
         document.body.style.overflow = "hidden";
+        fetchLiveWeather(false);
         if (window.lucide) window.lucide.createIcons();
       }
     }
@@ -881,7 +1288,7 @@ function injectActiveSiteDetailModal() {
           <!-- 현장 날씨 연계 -->
           <div class="p-4 bg-sky-50/70 rounded-2xl border border-sky-100 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-              <div class="w-10 h-10 rounded-xl bg-white text-amber-500 flex items-center justify-center shadow-xs">
+              <div id="modal-weather-icon-wrap" class="w-10 h-10 rounded-xl bg-white text-amber-500 flex items-center justify-center shadow-xs">
                 <i data-lucide="sun" class="w-5 h-5"></i>
               </div>
               <div>
@@ -913,14 +1320,25 @@ function injectActiveSiteDetailModal() {
   const closeBtn = document.getElementById("close-site-detail-btn");
   const closeBtnBottom = document.getElementById("close-site-detail-btn-bottom");
 
-  if (closeBtn) closeBtn.addEventListener("click", () => modal.classList.add("hidden"));
-  if (closeBtnBottom) closeBtnBottom.addEventListener("click", () => modal.classList.add("hidden"));
+  function closeSiteDetailModal() {
+    if (modal) modal.classList.add("hidden");
+    document.body.style.overflow = "";
+  }
+
+  if (closeBtn) closeBtn.addEventListener("click", closeSiteDetailModal);
+  if (closeBtnBottom) closeBtnBottom.addEventListener("click", closeSiteDetailModal);
 
   if (modal) {
     modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.classList.add("hidden");
+      if (e.target === modal) closeSiteDetailModal();
     });
   }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal && !modal.classList.contains("hidden")) {
+      closeSiteDetailModal();
+    }
+  });
 }
 
 function openActiveSiteDetail(siteId) {
@@ -930,6 +1348,7 @@ function openActiveSiteDetail(siteId) {
   const modal = document.getElementById("active-site-detail-modal");
   if (!modal) return;
 
+  currentActiveSiteId = siteId;
   document.getElementById("modal-site-name").textContent = site.name;
   document.getElementById("modal-site-type-region").textContent = `공사종류 - ${site.type} / 지역 : ${site.region} / 원도급사 - ${site.contractor}`;
   document.getElementById("modal-progress-rate").textContent = `${site.progressRate}%`;
@@ -944,6 +1363,10 @@ function openActiveSiteDetail(siteId) {
   document.getElementById("modal-work-scope").textContent = site.workScope;
   document.getElementById("modal-manager-note").textContent = site.managerNote;
   document.getElementById("modal-weather-summary").textContent = `${site.weather.status} ${site.weather.temp} · 풍속 ${site.weather.wind}`;
+  const detailIconWrap = document.getElementById("modal-weather-icon-wrap");
+  if (detailIconWrap) {
+    detailIconWrap.innerHTML = `<i data-lucide="${site.weather.icon}" class="w-5 h-5"></i>`;
+  }
 
   modal.classList.remove("hidden");
   document.body.style.overflow = "hidden";
@@ -3291,7 +3714,7 @@ function injectCleanSinmungoModal() {
   // Report submit handling
   const form = document.getElementById("sinmungo-report-form");
   if (form) {
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const titleInput = document.getElementById("sinmungo-title");
       const contentInput = document.getElementById("sinmungo-content");
@@ -3368,6 +3791,11 @@ function injectCleanSinmungoModal() {
         mailtoUrl = `mailto:${SINMUNGO_RECIPIENT_EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(shortMailBody)}`;
       }
 
+      const submitBtn = document.getElementById("sinmungo-submit-btn");
+      const sendRes = await withSubmittingButton(submitBtn, "암호화 제보 발송 중...", () =>
+        sendViaSecondGmail({ formType: "사이버 클린 신문고", subject: mailSubject, body: fullMailBody })
+      );
+
       // Immediately update and show confirmation view ("담당자에게 전송 되었습니다.")
       const receiptEl = document.getElementById("sinmungo-receipt-id");
       const previewEl = document.getElementById("sinmungo-cipher-preview");
@@ -3379,15 +3807,22 @@ function injectCleanSinmungoModal() {
       if (receiptEl) receiptEl.textContent = reportId;
       if (previewEl) previewEl.value = envelope;
       if (directMailBtn) directMailBtn.setAttribute("href", mailtoUrl);
-      if (lengthNoteEl) lengthNoteEl.classList.toggle("hidden", !isUrlOversized);
+      if (lengthNoteEl) lengthNoteEl.classList.toggle("hidden", (sendRes.mode === "gas" && sendRes.ok) || !isUrlOversized);
       if (formView) formView.classList.add("hidden");
       if (successView) successView.classList.remove("hidden");
 
       if (window.lucide) window.lucide.createIcons();
 
-      // Trigger mail app with password-encrypted payload & display toast
-      triggerMailtoHref(mailtoUrl);
-      showToast("담당자에게 전송 되었습니다.");
+      if (sendRes.mode === "gas" && sendRes.ok) {
+        showToast("암호화 제보가 tobang7001@naver.com 으로 자동 발송되었습니다.");
+      } else {
+        if (sendRes.mode === "gas" && !sendRes.ok) {
+          showToast("자동 발송 연결에 실패해 메일 프로그램으로 연결합니다.");
+        } else {
+          showToast("담당자에게 전송 되었습니다.");
+        }
+        triggerMailtoHref(mailtoUrl);
+      }
     });
   }
 
@@ -3564,7 +3999,7 @@ function initOnlineInquiryForm() {
 
   let lastFormattedBody = "";
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const companyEl = document.getElementById("inq-company");
@@ -3629,6 +4064,11 @@ function initOnlineInquiryForm() {
       mailtoUrl = `mailto:${SINMUNGO_RECIPIENT_EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(shortMailBody)}`;
     }
 
+    const submitBtn = document.getElementById("inq-submit-btn");
+    const sendRes = await withSubmittingButton(submitBtn, "문의 메일 발송 중...", () =>
+      sendViaSecondGmail({ formType: "온라인 문의", subject: mailSubject, body: fullMailBody })
+    );
+
     // Save inquiry record to localStorage
     try {
       const list = JSON.parse(localStorage.getItem(INQUIRY_STORAGE_KEY) || "[]");
@@ -3650,14 +4090,22 @@ function initOnlineInquiryForm() {
     if (sumContact) sumContact.textContent = `${name} (${phone})`;
     if (sumCategory) sumCategory.textContent = category;
     if (directMailBtn) directMailBtn.setAttribute("href", mailtoUrl);
-    if (lengthNoteEl) lengthNoteEl.classList.toggle("hidden", !isUrlOversized);
+    if (lengthNoteEl) lengthNoteEl.classList.toggle("hidden", (sendRes.mode === "gas" && sendRes.ok) || !isUrlOversized);
 
     if (formContainer) formContainer.classList.add("hidden");
     if (successContainer) successContainer.classList.remove("hidden");
     if (window.lucide) window.lucide.createIcons();
 
-    triggerMailtoHref(mailtoUrl);
-    showToast("등록이 완료 되었습니다.");
+    if (sendRes.mode === "gas" && sendRes.ok) {
+      showToast("문의 내용이 tobang7001@naver.com 으로 자동 발송되었습니다.");
+    } else {
+      if (sendRes.mode === "gas" && !sendRes.ok) {
+        showToast("자동 발송 연결에 실패해 메일 프로그램으로 연결합니다.");
+      } else {
+        showToast("등록이 완료 되었습니다.");
+      }
+      triggerMailtoHref(mailtoUrl);
+    }
   });
 
   if (copyBtn) {
@@ -4503,7 +4951,7 @@ function injectJobApplyModal() {
   }
 
   if (form) {
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
       const name = (document.getElementById("apply-name")?.value || "").trim();
@@ -4513,22 +4961,41 @@ function injectJobApplyModal() {
       const file = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
       const fileName = file ? file.name : "미첨부";
 
+      if (file && file.size > TOBANG_MAIL_MAX_FILE_BYTES) {
+        showToast("첨부파일 크기는 15MB 이하만 전송할 수 있습니다.");
+        return;
+      }
+
       const now = new Date();
       const pad2 = (n) => String(n).padStart(2, "0");
       const dateStr = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
 
       const mailSubject = `[입사지원] ${position} - ${name}`;
-      const mailBody = `[ (주)토방건설 온라인 입사지원서 ]\n\n` +
+      const baseBody = `[ (주)토방건설 온라인 입사지원서 ]\n\n` +
         `■ 접수 일시: ${dateStr}\n` +
         `■ 이름: ${name}\n` +
         `■ 생년월일: ${birth}\n` +
         `■ 연락처: ${phone}\n` +
         `■ 신청직무: ${position}\n` +
-        `■ 이력서 첨부파일: ${fileName}\n\n` +
+        `■ 이력서 첨부파일: ${fileName}\n\n`;
+
+      const mailtoBody = baseBody +
         (file ? `※ 아래 메일에 이력서 파일(${file.name})을 첨부하여 발송해 주세요.\n\n` : "") +
         `※ 본 메일은 (주)토방건설 홈페이지 인재채용 입사지원 창구를 통해 작성되었습니다.`;
+      const mailtoUrl = `mailto:${SINMUNGO_RECIPIENT_EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailtoBody)}`;
 
-      const mailtoUrl = `mailto:${SINMUNGO_RECIPIENT_EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+      const submitBtn = document.getElementById("submit-job-apply-btn");
+      const sendRes = await withSubmittingButton(submitBtn, "지원서 메일 발송 중...", async () => {
+        if (!(GAS_MAIL_ENDPOINT_URL || "").trim()) return { mode: "mailto", ok: false };
+        let attachment = null;
+        if (file) attachment = await readFileAsBase64(file);
+        return sendViaSecondGmail({
+          formType: "입사지원",
+          subject: mailSubject,
+          body: baseBody + `※ 본 메일은 (주)토방건설 홈페이지 인재채용 입사지원 창구에서 자동 발송되었습니다.`,
+          attachment
+        });
+      });
 
       try {
         const list = JSON.parse(localStorage.getItem("tobang_job_applications") || "[]");
@@ -4544,19 +5011,38 @@ function injectJobApplyModal() {
       document.getElementById("apply-summary-position").textContent = position;
       document.getElementById("apply-summary-file").textContent = fileName;
 
+      const autoSent = sendRes.mode === "gas" && sendRes.ok;
+      const successBox = document.getElementById("job-apply-success-container");
+      const successTitle = successBox ? successBox.querySelector("h4") : null;
+      const successDesc = successBox ? successBox.querySelector("p") : null;
+      if (successTitle) successTitle.textContent = autoSent ? "입사지원이 정상 접수되었습니다" : "지원서 메일 창이 열렸습니다";
+      if (successDesc) {
+        successDesc.innerHTML = autoSent
+          ? `(주)토방건설 인사담당자(<strong class="text-brand-navy">tobang7001@naver.com</strong>)에게 입사지원 내역${file ? "과 이력서 첨부파일" : ""}이 자동 발송되었습니다.`
+          : `(주)토방건설 인사담당자(<strong class="text-brand-navy">tobang7001@naver.com</strong>) 앞으로 입사지원 내역이 준비되었습니다.`;
+      }
+
       const reminder = document.getElementById("apply-file-reminder");
       const reminderName = document.getElementById("apply-reminder-filename");
-      if (reminder) reminder.classList.toggle("hidden", !file);
+      if (reminder) reminder.classList.toggle("hidden", autoSent || !file);
       if (reminderName && file) reminderName.textContent = file.name;
 
       const directLink = document.getElementById("apply-direct-mailto-link");
       if (directLink) directLink.setAttribute("href", mailtoUrl);
 
       document.getElementById("job-apply-form-container").classList.add("hidden");
-      document.getElementById("job-apply-success-container").classList.remove("hidden");
+      if (successBox) successBox.classList.remove("hidden");
 
-      triggerMailtoHref(mailtoUrl);
-      showToast("입사지원 메일 창이 열렸습니다 (tobang7001@naver.com)");
+      if (autoSent) {
+        showToast("입사지원이 tobang7001@naver.com 으로 자동 발송되었습니다.");
+      } else {
+        if (sendRes.mode === "gas" && !sendRes.ok) {
+          showToast("자동 발송 연결에 실패해 메일 프로그램으로 연결합니다.");
+        } else {
+          showToast("입사지원 메일 창이 열렸습니다 (tobang7001@naver.com)");
+        }
+        triggerMailtoHref(mailtoUrl);
+      }
     });
   }
 }
